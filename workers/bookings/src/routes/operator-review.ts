@@ -1,12 +1,25 @@
 import { formatHumanBookingDate, guestCountLabel } from "../../../../shared/world-booking";
 import { findBarbadosBookingProduct } from "../../../../shared/destinations/barbados-products";
 import { getBookingByReference } from "../db";
+import { LIVE_PAYMENTS_CODE_ENABLED } from "../live-gate";
 import { formatMajorMoneyForEmail } from "../logic";
 import { confirmBooking, declineBooking, guestsFromBooking } from "../operator-actions";
 import {
   consumeOperatorReviewToken,
   validateOperatorReviewToken,
 } from "../operator-tokens";
+
+/**
+ * Tokenised operator UI is allowed in TEST always, and in LIVE only when the
+ * live payments code flag is on. Header-token mutation API remains live-blocked.
+ * Every action still requires a valid booking-scoped single-use token.
+ */
+function operatorReviewAllowed(env: Env): boolean {
+  const mode = String(env.PAYMENTS_MODE);
+  if (mode === "live") return LIVE_PAYMENTS_CODE_ENABLED;
+  if (mode === "test") return true;
+  return false;
+}
 
 const PAGE = {
   navy: "#12304f",
@@ -129,8 +142,12 @@ async function readForm(request: Request): Promise<URLSearchParams> {
 }
 
 export async function handleOperatorReviewPage(request: Request, env: Env): Promise<Response> {
-  if (String(env.PAYMENTS_MODE) === "live") {
-    return errorPage("Unavailable", "Operator review is disabled while live payments are configured.", 503);
+  if (!operatorReviewAllowed(env)) {
+    return errorPage(
+      "Unavailable",
+      "Operator review is not available in this payments mode. Live actions require the live payments code flag and a valid booking-scoped token.",
+      503,
+    );
   }
 
   const url = new URL(request.url);
@@ -153,6 +170,7 @@ export async function handleOperatorReviewPage(request: Request, env: Env): Prom
   const product = findBarbadosBookingProduct(booking.product_id);
   const guestsLabel = product ? guestCountLabel(product, guestsFromBooking(booking)) : String(booking.guest_count);
   const amountLabel = formatMajorMoneyForEmail(Math.round(booking.amount_total_cents / 100), booking.currency);
+  const liveMode = String(env.PAYMENTS_MODE) === "live";
 
   if (booking.status === "confirmed") {
     return htmlPage(
@@ -184,18 +202,20 @@ export async function handleOperatorReviewPage(request: Request, env: Env): Prom
   }
 
   if (step === "decline") {
+    const liveWarning = liveMode
+      ? `<div class="panel panel-danger"><p class="muted" style="margin:0;font-weight:700;">THIS WILL ISSUE A FULL STRIPE LIVE REFUND OF ${escapeHtml(amountLabel)}.</p><p class="muted" style="margin:10px 0 0;">This cannot be undone from this page. The customer will receive a refund email.</p></div>`
+      : `<div class="panel panel-danger"><p class="muted" style="margin:0;">This will mark the excursion as unable to confirm, issue a full Stripe refund, and notify the customer.</p></div>`;
     return htmlPage(
       "Decline booking",
       `<div class="eyebrow">Barbados booking request</div><h1>Decline this booking and refund ${escapeHtml(amountLabel)}?</h1>
-      <div class="panel panel-danger">
-        <p class="muted" style="margin:0;">This will mark the excursion as unable to confirm, issue a full Stripe refund, and notify the customer.</p>
-      </div>
+      ${liveWarning}
       ${bookingSummaryHtml(booking, amountLabel, guestsLabel)}
       <form class="actions" method="POST" action="/operator/review/action">
         <input type="hidden" name="ref" value="${escapeHtml(reference)}">
         <input type="hidden" name="t" value="${escapeHtml(token)}">
         <input type="hidden" name="action" value="decline">
         <input type="hidden" name="confirmRefund" value="yes">
+        <input type="hidden" name="auditReason" value="Controlled production test — refund">
         <button class="btn btn-danger" type="submit">Decline &amp; refund ${escapeHtml(amountLabel)}</button>
         <a class="btn btn-secondary" href="/operator/review?ref=${encodeURIComponent(reference)}&amp;t=${encodeURIComponent(token)}">Back</a>
       </form>`,
@@ -205,6 +225,7 @@ export async function handleOperatorReviewPage(request: Request, env: Env): Prom
   return htmlPage(
     "Review booking",
     `<div class="eyebrow">Barbados booking request</div><h1>Review booking</h1><div class="badge">${escapeHtml(statusBadge(booking))}</div>
+    ${liveMode ? `<div class="panel panel-danger"><p class="muted" style="margin:0;font-weight:700;">LIVE MODE — decline issues a real Stripe refund of ${escapeHtml(amountLabel)}.</p></div>` : ""}
     ${bookingSummaryHtml(booking, amountLabel, guestsLabel)}
     <div class="actions">
       <a class="btn btn-primary" href="/operator/review?ref=${encodeURIComponent(reference)}&amp;t=${encodeURIComponent(token)}&amp;step=confirm">Confirm booking</a>
@@ -218,14 +239,19 @@ export async function handleOperatorReviewAction(request: Request, env: Env): Pr
   if (request.method !== "POST") {
     return errorPage("Method not allowed", "Use the review page buttons to action this booking.", 405);
   }
-  if (String(env.PAYMENTS_MODE) === "live") {
-    return errorPage("Unavailable", "Operator review is disabled while live payments are configured.", 503);
+  if (!operatorReviewAllowed(env)) {
+    return errorPage(
+      "Unavailable",
+      "Operator review is not available in this payments mode. Live actions require the live payments code flag and a valid booking-scoped token.",
+      503,
+    );
   }
 
   const form = await readForm(request);
   const reference = form.get("ref")?.trim() ?? "";
   const token = form.get("t")?.trim() ?? "";
   const action = form.get("action")?.trim() ?? "";
+  const auditReason = form.get("auditReason")?.trim() || null;
 
   const validation = await validateOperatorReviewToken(env, reference, token);
   if (!validation.ok) {
@@ -240,7 +266,11 @@ export async function handleOperatorReviewAction(request: Request, env: Env): Pr
     return errorPage("Confirmation required", "Decline and refund requires deliberate confirmation.", 400);
   }
 
-  const ctx = { source: "token" as const, tokenId: validation.tokenId };
+  const ctx = {
+    source: "token" as const,
+    tokenId: validation.tokenId,
+    auditDetail: action === "decline" ? auditReason : null,
+  };
   const result =
     action === "confirm"
       ? await confirmBooking(env, reference, ctx)

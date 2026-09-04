@@ -203,18 +203,6 @@ export function createMemoryD1(): D1Database {
       return { changes: 1 };
     }
 
-    if (sql.startsWith("UPDATE email_outbox") && sql.includes("status = 'processing'")) {
-      const id = String(v[2]);
-      const row = outbox.get(id);
-      if (!row || (row.status !== "pending" && row.status !== "failed")) return { changes: 0 };
-      row.status = "processing";
-      row.last_attempted_at = String(v[0]);
-      row.updated_at = String(v[1]);
-      row.attempts += 1;
-      row.last_error = null;
-      return { changes: 1 };
-    }
-
     if (sql.startsWith("UPDATE email_outbox") && sql.includes("status = 'sent'")) {
       const id = String(v[3]);
       const row = outbox.get(id);
@@ -223,6 +211,18 @@ export function createMemoryD1(): D1Database {
       row.sent_at = String(v[0]);
       row.updated_at = String(v[1]);
       if (v[2]) row.provider_message_id = String(v[2]);
+      row.last_error = null;
+      return { changes: 1 };
+    }
+
+    if (sql.startsWith("UPDATE email_outbox") && sql.includes("SET status = 'processing'")) {
+      const id = String(v[2]);
+      const row = outbox.get(id);
+      if (!row || (row.status !== "pending" && row.status !== "failed")) return { changes: 0 };
+      row.status = "processing";
+      row.last_attempted_at = String(v[0]);
+      row.updated_at = String(v[1]);
+      row.attempts += 1;
       row.last_error = null;
       return { changes: 1 };
     }
@@ -307,6 +307,25 @@ export function createMemoryD1(): D1Database {
       };
       operatorAudit.set(row.id, row);
       return null;
+    }
+
+    if (sql.includes("FROM operator_audit_log") && sql.includes("booking_reference")) {
+      return [...operatorAudit.values()]
+        .filter((item) => item.booking_reference === String(v[0]))
+        .sort((a, b) => a.created_at.localeCompare(b.created_at))
+        .map((item) => clone(item));
+    }
+
+    if (
+      sql.includes("FROM email_outbox") &&
+      sql.includes("booking_reference = ?") &&
+      !sql.includes("status IN") &&
+      !sql.includes("COUNT(*)")
+    ) {
+      return [...outbox.values()]
+        .filter((item) => item.booking_reference === String(v[0]))
+        .sort((a, b) => a.created_at.localeCompare(b.created_at))
+        .map((item) => clone(item));
     }
 
     throw new Error(`Unhandled test SQL (${kind}): ${sql}`);

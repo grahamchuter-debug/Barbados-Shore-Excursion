@@ -14,6 +14,8 @@ export type OperatorActionSource = "header" | "token";
 export type OperatorActionContext = {
   source: OperatorActionSource;
   tokenId?: string | null;
+  /** Internal audit only — never sent to the customer. */
+  auditDetail?: string | null;
 };
 
 export type ConfirmBookingResult =
@@ -301,7 +303,7 @@ export async function declineBooking(
       result: refund.status === "succeeded" ? "refunded" : "refund_pending",
       source: ctx.source,
       tokenId: ctx.tokenId,
-      detail: refund.id,
+      detail: [refund.id, ctx.auditDetail].filter(Boolean).join(" | ").slice(0, 400) || refund.id,
     });
 
     return {
@@ -327,7 +329,7 @@ export async function declineBooking(
       tokenId: ctx.tokenId,
       detail: String(err).slice(0, 200),
     });
-    return { ok: false, code: "REFUND", message: "Could not create Stripe TEST refund.", httpStatus: 502 };
+    return { ok: false, code: "REFUND", message: "Could not create Stripe refund. No booking state was changed to refunded.", httpStatus: 502 };
   }
 }
 

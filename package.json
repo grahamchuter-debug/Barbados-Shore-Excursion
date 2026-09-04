@@ -10,7 +10,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "test:booking": "npx --yes tsx --test shared/world-booking/booking.test.ts workers/bookings/src/barbados-security.test.ts",
+    "test:booking": "npx --yes tsx --test shared/world-booking/booking.test.ts workers/bookings/src/barbados-security.test.ts workers/bookings/src/operator-refund.test.ts",
     "bookings:dev": "wrangler dev --config workers/bookings/wrangler.jsonc --port 8789"
   },
   "devDependencies": {
