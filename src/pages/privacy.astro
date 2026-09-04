@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout title={`Privacy — ${SITE.name}`} description="Privacy information for Barbados Shore Excursion.">
+  <section class="section">
+    <div class="container prose" style="max-width: 42rem;">
+      <h1>Privacy</h1>
+      <p>
+        This website publishes editorial guides and, when enabled, collects booking details needed to process a paid
+        excursion request (lead name, email, phone, cruise ship, excursion date, guest counts).
+      </p>
+      <p>
+        We do not collect passport numbers, dates of birth, medical details, hotels or full postal addresses unless a
+        specific product later requires them under an approved handling model.
+      </p>
+      <p>
+        Payment card data is handled by Stripe Hosted Checkout — not stored on this site.
+      </p>
+      <p><strong>Needs Graham/ChatGPT approval:</strong> full privacy policy before live payment launch.</p>
+    </div>
+  </section>
+</BaseLayout>

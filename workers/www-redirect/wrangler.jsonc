@@ -1,0 +1,12 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "barbados-www-redirect",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-07-07",
+  "routes": [
+    {
+      "pattern": "www.barbadosshoreexcursion.com/*",
+      "zone_name": "barbadosshoreexcursion.com"
+    }
+  ]
+}

@@ -8,6 +8,8 @@ export interface Guide {
   sections: { heading: string; content: string }[];
   relatedTours: string[];
   relatedGuides: string[];
+  /** Optional in-site product bridge (not an off-site jump). */
+  commercialBridge?: { heading: string; body: string; ctaLabel: string; tourSlug: string };
 }
 
 export const guides: Guide[] = [
@@ -35,7 +37,7 @@ export const guides: Guide[] = [
       {
         heading: 'How Far Is Carlisle Bay from the Cruise Port?',
         content:
-          'Carlisle Bay is approximately 1.5 miles (2.4 km) from the Bridgetown cruise terminal — about 10–15 minutes on foot along the waterfront, or 5 minutes by taxi ($10–15 USD typical). This makes Carlisle Bay the most convenient beach for cruise passengers who want sand and snorkelling without a tour bus.',
+          'Carlisle Bay is approximately 1.5 miles (2.4 km) from the Bridgetown cruise terminal — about 10–15 minutes on foot along the waterfront, or 5 minutes by taxi (confirm the fare before you leave). This makes Carlisle Bay the most convenient beach for cruise passengers who want sand and snorkelling without a tour bus.',
       },
       {
         heading: 'Taxi and Transportation Tips',
@@ -45,7 +47,7 @@ export const guides: Guide[] = [
       {
         heading: 'Return-to-Ship Timing',
         content:
-          'Plan to be back at the Bridgetown pier 60–90 minutes before your published all-aboard time. Traffic around Bridgetown is usually light, but tour delays and afternoon showers happen. Shore excursions booked through reputable operators include guaranteed return-to-ship policies. If exploring independently, set a phone alarm and keep your ship\'s pier location card with you.',
+          'Plan to be back at the Bridgetown pier 60–90 minutes before your published all-aboard time. Traffic around Bridgetown is usually light, but tour delays and afternoon showers happen. Shore excursions booked through reputable operators include return-timing policies offered by many operators. If exploring independently, set a phone alarm and keep your ship\'s pier location card with you.',
       },
       {
         heading: 'Currency, Weather, and Practical Info',
@@ -70,7 +72,7 @@ export const guides: Guide[] = [
       {
         heading: '4–5 Hour Port Day (Half Day)',
         content:
-          'With limited time, stay close to Bridgetown. Option A: Harrison\'s Cave Tour (3 hours) — Barbados\' must-see natural wonder with guaranteed return. Option B: Highlights of Barbados (4 hours) for a scenic island overview. Option C: Food and Heritage walking tour (2.5 hours) plus independent shopping on Broad Street. Avoid long drives to the east coast on short days.',
+          'With limited time, stay close to Bridgetown. Option A: Harrison\'s Cave Tour (3 hours) — Barbados\' must-see natural wonder with cruise-friendly return planning. Option B: Highlights of Barbados (4 hours) for a scenic island overview. Option C: Food and Heritage walking tour (2.5 hours) plus independent shopping on Broad Street. Avoid long drives to the east coast on short days.',
       },
       {
         heading: '6–7 Hour Port Day (Standard)',
@@ -90,7 +92,7 @@ export const guides: Guide[] = [
       {
         heading: 'Independent vs. Organised Excursions',
         content:
-          'Carlisle Bay and downtown Bridgetown are easily explored without a tour. Harrison\'s Cave, east-coast drives, and turtle snorkel boats benefit from organised transfers that guarantee on-time return. See our guide on exploring without an excursion for honest pros and cons.',
+          'Carlisle Bay and downtown Bridgetown are easily explored without a tour. Harrison\'s Cave, east-coast drives, and turtle snorkel boats benefit from organised transfers that plan an on-time return buffer. See our guide on exploring without an excursion for honest pros and cons.',
       },
     ],
     relatedTours: ['highlights-of-barbados', 'bajan-paradise', 'harrisons-cave-tour'],
@@ -105,32 +107,32 @@ export const guides: Guide[] = [
     imageAlt:
       'Carlisle Bay Barbados — best shore excursions for cruise passengers visiting Bridgetown port.',
     intro:
-      'We evaluated Shore Excursions Group\'s Barbados inventory through the lens of cruise passengers docking at Bridgetown — weighing transfer time, return-to-ship reliability, value, and the experiences that define a great Caribbean port day.',
+      'Use this shortlist to match Bridgetown port time, energy and interests to real tours on this site — not a clone of the homepage catalogue. Every pick below links to a product or guide you can open next.',
     sections: [
       {
-        heading: 'Best Overall Experiences',
+        heading: 'First-time visitors',
         content:
-          '1. Swim with Turtles Barbados — iconic wildlife in Carlisle Bay. 2. Harrison\'s Cave Tour — Barbados\' top natural attraction. 3. Bajan Paradise — balanced sightseeing and beach. 4. Highlights of Barbados — efficient half-day overview. 5. Barbados Beach Day — affordable, easy Carlisle Bay relaxation.',
+          'Start with Harrison\'s Cave Tour for a signature inland stop, or Highlights of Barbados for a broader scenic overview. Read the Harrison\'s Cave guide if you are still deciding between independent taxis and an organised transfer.',
       },
       {
-        heading: 'Best for Families',
+        heading: 'Harrison\'s Cave focus',
         content:
-          'Swim with Turtles (moderate swim ability), Harrison\'s Cave (easy tram ride), and Barbados Beach Day (easy, facilities included) lead the family rankings. Avoid fishing charters and scuba with young children. Carlisle Bay\'s calm water and short transfer from port make beach tours especially family-friendly.',
+          'Choose the dedicated Harrison\'s Cave Tour when the cave is your main goal. Longer combination sightseeing days need more hours ashore — check your ship schedule first.',
       },
       {
-        heading: 'Best for Couples',
+        heading: 'Beach and water days',
         content:
-          'Bajan Paradise blends romance and scenery. Mount Gay Rum Distillery Tour suits cocktail-loving pairs. Private fishing charter offers exclusive adventure. Barbados Beach Day at Savvy on the Bay delivers relaxed Caribbean intimacy without crowds.',
+          'Barbados Beach Day suits easy Carlisle Bay time. Carlisle Bay Beach and Snorkel or Swim with Turtles Barbados suit guests who want boat time and wildlife — compare inclusions carefully because related products can look similar.',
       },
       {
-        heading: 'Best for First-Time Visitors',
+        heading: 'Culture and food',
         content:
-          'Harrison\'s Cave and Highlights of Barbados cover the island\'s natural and cultural highlights efficiently. Add Food and Heritage for authentic Bajan flavour in Bridgetown. First-timers should prioritise organised tours over distant independent taxis when port time is limited.',
+          'Food and Heritage Tour and Mount Gay Rum Distillery Tour cover Bridgetown-area culture. Oistins Fish Fry is a strong evening experience that often does not fit same-day sailaways — use the Oistins guide for timing honesty.',
       },
       {
-        heading: 'Best Beach, Snorkel, Culture, and Rainy Day',
+        heading: 'Limited port time or active days',
         content:
-          'Beach: Barbados Beach Day. Snorkel: Carlisle Bay Beach and Snorkel. Turtle swim: Swim with Turtles Barbados. Culture: Food and Heritage Tour. Rum: Mount Gay Distillery. Rainy day: Harrison\'s Cave, Food and Heritage, Mount Gay (indoor-focused). Adventure: Discover Scuba, Fishing Charter.',
+          'Short calls favour nearby Carlisle Bay or a focused half-day cave visit. Longer calls can support Discover Scuba or a private fishing charter — both are operator- and condition-dependent.',
       },
     ],
     relatedTours: ['swim-with-turtles-tour', 'harrisons-cave-tour', 'barbados-beach-day'],
@@ -140,36 +142,47 @@ export const guides: Guide[] = [
     slug: 'harrisons-cave-guide',
     title: "Harrison's Cave Guide — Visiting from Bridgetown Cruise Port",
     metaDescription:
-      "Harrison's Cave guide for Barbados cruise passengers. Distance from Bridgetown port, tour duration, what to expect, rainy-day tips, and best shore excursions to book.",
+      "Independent Harrison's Cave guide for Barbados cruise passengers: location from Bridgetown, tram visit basics, port-day planning, and when an organised excursion helps.",
     image: '/images/harrisons-cave.jpg',
     imageAlt:
-      "Harrison's Cave interior in Barbados featuring stalactites and a turquoise subterranean pool — guide for cruise passengers visiting from Bridgetown port.",
+      "Harrison's Cave limestone formations in Barbados — planning guide for cruise passengers visiting from Bridgetown.",
     intro:
-      "Harrison's Cave is Barbados' signature underground attraction — a crystallised limestone cavern system in the central uplands, accessed by electric tram with dramatic lighting, stalactites, stalagmites, and emerald pools.",
+      "Harrison's Cave is Barbados' best-known underground attraction: a limestone cavern system in the central uplands, usually visited by electric tram with guided commentary. For cruise passengers it is a strong rainy-day and first-time option — but it is inland from Bridgetown, so transfers and return timing matter.",
     sections: [
       {
-        heading: 'How Far Is Harrison\'s Cave from the Cruise Port?',
+        heading: 'Where Harrison\'s Cave sits relative to Bridgetown',
         content:
-          'Harrison\'s Cave lies approximately 7 miles (11 km) inland from the Bridgetown cruise terminal in the parish of St. Thomas. Expect 25–30 minutes by taxi or tour bus depending on traffic. The cave is not walkable from port — you need organised transport.',
+          'The cave is inland in St Thomas parish (Barbados), not beside the Bridgetown cruise terminal. You need a taxi, private transfer or organised excursion — it is not a walk from the pier. Road time varies with traffic, meeting point and your ship\'s docking position; treat any published minute ranges as planning estimates only.',
       },
       {
-        heading: 'What to Expect on a Cave Visit',
+        heading: 'What a typical visit involves',
         content:
-          'The visitor centre includes an optional educational video. The signature experience is a 35–45 minute electrically operated tram tour through caverns with guided commentary. Temperature underground is cool and pleasant — a welcome relief on hot Caribbean days. Photography is permitted; flash may be restricted in certain areas.',
+          'Most visits centre on a tram ride through illuminated caverns with stalactites, stalagmites and underground pools, plus time at the visitor centre. Exact tram duration, video options, photography rules and facility access can change — confirm with your operator or the attraction on the day. Underground conditions are usually cooler than the coast.',
       },
       {
-        heading: 'Best Shore Excursion Option',
+        heading: 'Fitting Harrison\'s Cave into a cruise port day',
         content:
-          'The dedicated Harrison\'s Cave Tour (3 hours) is ideal for cruise passengers — small group, direct pier pickup, and guaranteed return. Combination tours that add rum tasting or island highlights run longer; only book those on full port days (7+ hours ashore).',
+          'A focused cave excursion often suits half-day calls. Longer island combinations that add rum tasting, east-coast viewpoints or multiple stops need a fuller day ashore. Always confirm your ship\'s arrival, departure and all-aboard times before choosing a long itinerary. Sea state is irrelevant underground, but road weather and traffic still affect return buffers.',
       },
       {
-        heading: 'Rainy Day and Family Tips',
+        heading: 'Who it suits — and accessibility notes',
         content:
-          'Harrison\'s Cave is Barbados\' best rainy-day attraction — most of the experience is underground. Activity level is easy, making it suitable for multi-generational families. Wheelchair access is limited; check with your operator if mobility assistance is needed.',
+          'The tram format is generally easier than a hiking-heavy day, which helps multi-generational groups. Mobility access is still site- and operator-dependent; ask about steps, boarding assistance and wheelchair options before booking. Independent visitors must also arrange their own timed return to the pier.',
+      },
+      {
+        heading: 'Organised excursion vs independent visit',
+        content:
+          'Independent travellers can arrange taxis and tickets separately, but must manage entry timing and the drive back. Organised shore excursions typically bundle pier meeting, transfers and schedule-aware return planning. Operator inclusions, group size and exact routes vary — read the product page carefully rather than assuming a fixed package.',
       },
     ],
     relatedTours: ['harrisons-cave-tour', 'highlights-of-barbados', 'bajan-paradise'],
     relatedGuides: ['barbados-port-guide', 'one-day-in-barbados-from-a-cruise-ship', 'best-barbados-shore-excursions'],
+    commercialBridge: {
+      heading: 'Prefer to visit as an organised shore excursion?',
+      body: 'If you want pier pickup, transfers and cruise-aware timing handled for you, continue to our Harrison\'s Cave tour page to compare the organised excursion and start a Barbados Shore Excursion booking request when available.',
+      ctaLabel: "View Harrison's Cave Tour",
+      tourSlug: 'harrisons-cave-tour',
+    },
   },
   {
     slug: 'carlisle-bay-guide',
@@ -195,7 +208,7 @@ export const guides: Guide[] = [
       {
         heading: 'Best Beach Clubs for Cruise Passengers',
         content:
-          'Savvy on the Bay, Boatyard, and Pebbles Beach offer loungers, bars, showers, and water sports with day-pass or excursion pricing. The Barbados Beach Day excursion includes guaranteed lounger access at Savvy on the Bay — a reliable option on busy ship days.',
+          'Savvy on the Bay, Boatyard, and Pebbles Beach offer loungers, bars, showers, and water sports with day-pass or excursion pricing. The Barbados Beach Day excursion includes lounger access arranged by the operator at Savvy on the Bay — a reliable option on busy ship days.',
       },
       {
         heading: 'Return-to-Ship Considerations',
@@ -225,7 +238,7 @@ export const guides: Guide[] = [
       {
         heading: 'Best Shore Excursion',
         content:
-          'The Barbados Beach Day and Turtle Swim / Swim with Turtles Barbados excursion combines a snorkel boat ride with Carlisle Bay beach time — 6 hours, moderate activity, beverage included. It is the top-rated turtle experience for cruise passengers with guaranteed return to the Bridgetown pier.',
+          'The Barbados Beach Day and Turtle Swim / Swim with Turtles Barbados excursion combines a snorkel boat ride with Carlisle Bay beach time — 6 hours, moderate activity, beverage included. It is the popular turtle experience for cruise passengers with return planning around your ship call.',
       },
       {
         heading: 'Turtle Swim Etiquette',
@@ -255,7 +268,7 @@ export const guides: Guide[] = [
       {
         heading: 'Location and Distance from Cruise Port',
         content:
-          'Mount Gay\'s primary visitor experience is at Brandons, St. Michael — approximately 4 miles (6.4 km) north of the Bridgetown cruise terminal, or about 15 minutes by taxi ($20–30 USD typical). Some combination tours include Mount Gay with Harrison\'s Cave or island highlights.',
+          'Mount Gay\'s primary visitor experience is at Brandons, St. Michael — approximately 4 miles (6.4 km) north of the Bridgetown cruise terminal, or about 15 minutes by taxi (confirm the fare before you leave). Some combination tours include Mount Gay with Harrison\'s Cave or island highlights.',
       },
       {
         heading: 'What to Expect',
@@ -265,7 +278,7 @@ export const guides: Guide[] = [
       {
         heading: 'Booking Tips for Cruise Passengers',
         content:
-          'Short-format rum experiences fit 4–5 hour port days. Pair with a Bridgetown walking tour or Carlisle Bay beach for a full day. Shore excursions include transport and guaranteed return timing — valuable when you plan to taste generously.',
+          'Short-format rum experiences fit 4–5 hour port days. Pair with a Bridgetown walking tour or Carlisle Bay beach for a full day. Shore excursions include transport and cruise-friendly return planning timing — valuable when you plan to taste generously.',
       },
     ],
     relatedTours: ['mount-gay-rum-distillery-tour', 'barbados-food-and-heritage-tour', 'highlights-of-barbados'],
@@ -275,32 +288,32 @@ export const guides: Guide[] = [
     slug: 'oistins-fish-fry-guide',
     title: 'Oistins Fish Fry Guide — Barbados Cruise Passenger Tips',
     metaDescription:
-      'Oistins Fish Fry Barbados guide for cruise passengers. Friday night market, food tours, distance from Bridgetown port, and best culinary shore excursions.',
+      'Oistins Fish Fry tips for Barbados cruise passengers: location from Bridgetown, Friday-night vs daytime reality, food culture, and when a shore excursion helps.',
     image: '/images/oistins-fish-fry.jpg',
     imageAlt:
-      'Oistins Fish Fry Barbados street food scene — guide for cruise passengers visiting from Bridgetown port.',
+      'South coast Barbados near Oistins — planning context for cruise passengers researching the Oistins Fish Fry.',
     intro:
-      'Oistins Fish Fry is Barbados\' most famous culinary experience — a waterfront gathering in the fishing town of Oistins where vendors grill fresh catch, play music, and serve cold drinks under the stars. For cruise passengers, timing and logistics require planning.',
+      'Oistins is a south-coast fishing town famous for its Friday-night fish fry — grilled catch, music and a lively local atmosphere. For cruise passengers the key question is timing: evening fish fry energy rarely fits a same-day ship departure unless your itinerary overnight in Barbados.',
     sections: [
       {
-        heading: 'Distance from Bridgetown Cruise Port',
+        heading: 'Where Oistins sits from Bridgetown cruise port',
         content:
-          'Oistins sits on the south coast approximately 5 miles (8 km) from the Bridgetown cruise terminal — 15–20 minutes by taxi ($25–35 USD). Too far to walk; plan round-trip transport if visiting independently.',
+          'Oistins is on the south coast, a taxi or organised transfer from the Bridgetown cruise terminal — not a casual walk from the pier. Journey time depends on traffic and pickup point; confirm fares with a licensed taxi at the terminal rather than relying on any single published dollar range.',
       },
       {
-        heading: 'Daytime vs. Friday Night Fish Fry',
+        heading: 'Friday night fish fry vs a daytime call',
         content:
-          'The iconic Friday night fish fry runs into the evening with live music and maximum atmosphere — only practical if your ship overnights in Barbados. Day-calling cruise ships should book the Oistins Fish Lover\'s Food Tour or Food and Heritage Tour for a daytime taste of Bajan seafood culture.',
+          'The classic Friday fish fry runs into the evening. If your ship sails the same afternoon, treat the night market as inspiration rather than a reliable same-day plan. Day-calling passengers usually get more from Bridgetown or Carlisle Bay time, or a daytime food-and-heritage style tour that finishes with a clear return buffer.',
       },
       {
-        heading: 'What to Eat',
+        heading: 'What to expect from Bajan fish-fry culture',
         content:
-          'Flying fish, mahi-mahi, swordfish, and lobster rotate through menus depending on the catch. Sides include macaroni pie, coleslaw, and fried plantain. Try a Banks beer or rum punch. Bring cash in BBD or USD; ATMs are available in Oistins.',
+          'Menus often feature flying fish and other local catch with sides such as macaroni pie or plantain, plus drinks from local bars. Exact vendors, prices and opening patterns vary. Bring cash options in BBD or USD and keep valuables discreet in busy night crowds.',
       },
       {
-        heading: 'Safety and Timing',
+        heading: 'Cruise-day practicality',
         content:
-          'Oistins is popular and generally safe for tourists during fish fry hours. Stick to well-lit vendor areas, travel in groups, and pre-arrange taxi pickup for return. Never miss all-aboard for grilled fish — book organised food tours when your port day is short.',
+          'If you go independently, pre-arrange return transport and leave earlier than you think you need. Organised food or island tours can reduce timing risk on short calls. There is no dedicated Oistins Fish Fry product page on this site — related daytime options include our Food and Heritage tour and other Bridgetown-friendly experiences.',
       },
     ],
     relatedTours: ['barbados-food-and-heritage-tour', 'mount-gay-rum-distillery-tour', 'highlights-of-barbados'],
@@ -360,7 +373,7 @@ export const guides: Guide[] = [
       {
         heading: 'What Is Better With an Organised Excursion',
         content:
-          'Harrison\'s Cave (transport + timed entry). Turtle snorkel boat trips (equipment + boat access). East-coast scenic drives to Bathsheba. Discover Scuba and fishing charters. Any experience where guaranteed return-to-ship timing reduces stress.',
+          'Harrison\'s Cave (transport + timed entry). Turtle snorkel boat trips (equipment + boat access). East-coast scenic drives to Bathsheba. Discover Scuba and fishing charters. Any experience where planned return buffer-to-ship timing reduces stress.',
       },
       {
         heading: 'DIY Carlisle Bay Beach Day',
@@ -370,7 +383,7 @@ export const guides: Guide[] = [
       {
         heading: 'Cost Comparison',
         content:
-          'Independent Carlisle Bay day passes run $30–50 USD with rentals extra. Organised Barbados Beach Day excursions from $69 include transfers, loungers, and peace of mind. For distant attractions like Harrison\'s Cave, organised tours often match DIY taxi costs while adding guide value and ship guarantees.',
+          'Beach-club day passes and rentals vary by venue. Organised beach excursions may bundle transfers and loungers — compare inclusions on the product page and confirm current details before booking. For distant attractions like Harrison\'s Cave, organised tours often match DIY taxi costs while adding guide value and ship return planning.',
       },
     ],
     relatedTours: ['barbados-beach-day', 'harrisons-cave-tour', 'barbados-food-and-heritage-tour'],

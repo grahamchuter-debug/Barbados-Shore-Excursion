@@ -2,20 +2,25 @@ export const SITE = {
   name: 'Barbados Shore Excursion',
   domain: 'barbadosshoreexcursion.com',
   url: 'https://barbadosshoreexcursion.com',
-  tagline: 'Your authority guide to Barbados shore excursions from Bridgetown cruise port',
-  email: 'info@barbadosshoreexcursion.com',
-  affiliateBase: 'https://www.shoreexcursionsgroup.com/port/barbados-shore-excursions',
+  tagline: 'Independent Barbados shore excursion guides for cruise passengers at Bridgetown',
+  email: 'hello@barbadosshoreexcursion.com',
+  /** Verified 2026-09-04 via Cloudflare Email Routing API: hello@ → info@wowatour.com, enabled, status ready. */
+  emailStatus: 'routing-verified' as const,
+  /** Public commercial entry — on-site, not third-party checkout. */
+  bookingHubPath: '/best-barbados-shore-excursions',
+  contactPath: '/contact',
 } as const;
 
+/** Editorial distance notes — confirm on the day; traffic and meeting points vary. */
 export const PORT_INFO = {
   name: 'Bridgetown Cruise Port',
   location: 'Bridgetown, Barbados',
-  walkingDistanceCarlisleBay: '10–15 minutes on foot from the cruise terminal',
-  drivingDistanceCarlisleBay: '1.5 miles (2.4 km) — about 5 minutes by taxi',
-  drivingDistanceHarrisonsCave: '7 miles (11 km) inland — about 25–30 minutes by taxi',
-  drivingDistanceMountGay: '4 miles (6.4 km) north of Bridgetown — about 15 minutes',
-  drivingDistanceOistins: '5 miles (8 km) south — about 15–20 minutes',
-  allAboardBuffer: 'Return to ship 60–90 minutes before your published all-aboard time',
-  currency: 'Barbadian dollar (BBD); US dollars widely accepted at 2 BBD = 1 USD',
-  weather: 'Year-round tropical warmth; dry season December–April; brief showers possible June–November',
+  walkingDistanceCarlisleBay: 'Often around 10–15 minutes on foot from the cruise terminal, depending on pier and pace',
+  drivingDistanceCarlisleBay: 'Roughly 1.5 miles (2.4 km) — a short taxi when you prefer not to walk',
+  drivingDistanceHarrisonsCave: 'Inland in St Thomas parish (Barbados) — typically a road transfer from Bridgetown rather than a walk',
+  drivingDistanceMountGay: 'North of Bridgetown — usually a short taxi or tour transfer',
+  drivingDistanceOistins: 'South coast from Bridgetown — plan a taxi or organised transfer; not a walk from the pier',
+  allAboardBuffer: 'Build a return buffer before your published all-aboard time and confirm exact timings with your cruise line',
+  currency: 'Barbadian dollar (BBD); US dollars are widely accepted (commonly around 2 BBD = 1 USD — confirm rates locally)',
+  weather: 'Tropical climate year-round; conditions and sea state can change — check the forecast for your call day',
 } as const;

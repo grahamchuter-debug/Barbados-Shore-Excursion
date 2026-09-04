@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout title={`Contact — ${SITE.name}`} description="Contact Barbados Shore Excursion for planning questions and booking support.">
+  <section class="section">
+    <div class="container prose" style="max-width: 42rem;">
+      <h1>Contact</h1>
+      <p>
+        This site is an independent Barbados cruise planning guide operated as {SITE.name}.
+      </p>
+      <p>
+        Public contact: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+        {SITE.emailStatus === 'routing-verified' && (
+          <span> (email routing verified).</span>
+        )}
+        {SITE.emailStatus === 'routing-unconfigured' && (
+          <span> (routing not yet verified for production — do not treat as live until published).</span>
+        )}
+      </p>
+      <p>
+        For booking requests once checkout is live, use your booking reference in any message so we can find your payment
+        and fulfilment status quickly.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

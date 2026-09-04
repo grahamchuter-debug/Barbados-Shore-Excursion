@@ -21,7 +21,8 @@ export interface Tour {
   duration: string;
   activityLevel: 'Easy' | 'Moderate' | 'Difficult';
   groupSize: string;
-  bookingUrl: string;
+  /** INTERNAL supply reference only — never public CTA. */
+  supplyReferenceUrl: string;
   image: string;
   imageAlt: string;
   badges: BestForBadge[];
@@ -39,13 +40,12 @@ export const tours: Tour[] = [
     title: "Harrison's Cave Tour — Barbados Shore Excursion from Bridgetown",
     shortTitle: "Harrison's Cave Tour",
     metaDescription:
-      "Book the Harrison's Cave tour from Bridgetown cruise port. Small-group tram ride through Barbados' top cave attraction. 3-hour shore excursion with guaranteed return to ship.",
-    price: '$169',
-    salePrice: '$139',
+      "Harrison's Cave shore excursion from Bridgetown cruise port: tram cave visit with pier-oriented transfers. Compare inclusions and request booking when direct checkout opens.",
+    price: 'Adults (12+) $142 · Children (3–11) $122 · Infants (0–2) Free',
     duration: '3 Hours',
     activityLevel: 'Easy',
-    groupSize: 'Small (2–20 guests)',
-    bookingUrl: 'https://www.shoreexcursionsgroup.com/tour/harrisons-cave-barbados/cabrcave',
+    groupSize: 'Up to 10 guests per booking',
+    supplyReferenceUrl: 'https://www.shoreexcursionsgroup.com/tour/harrisons-cave-barbados/cabrcave',
     image: '/images/harrisons-cave.jpg',
     imageAlt:
       "Harrison's Cave interior in Barbados with stalactites, crystal-clear subterranean pool, and illuminated limestone formations on a shore excursion from Bridgetown cruise port.",
@@ -56,7 +56,7 @@ export const tours: Tour[] = [
       'Stalactites, stalagmites, and emerald underground pools',
       '30-minute drive from Bridgetown pier to central Barbados',
       'Informative guides and optional educational video',
-      'Guaranteed return to cruise ship on time',
+      'Cruise-friendly return planning',
     ],
     description: `No Barbados cruise day is complete without Harrison's Cave — the island's most celebrated natural wonder. This focused 3-hour shore excursion departs directly from the Bridgetown cruise pier and travels inland to the heart of Barbados, roughly 25–30 minutes by road.
 
@@ -66,9 +66,9 @@ After your cave experience, transportation returns you to the port with time to 
     cruisePassengerTips: [
       'Harrison\'s Cave is approximately 7 miles (11 km) from Bridgetown cruise port — allow 25–30 minutes each way.',
       'Wear comfortable walking shoes; the tram ride is easy but there are steps at the visitor centre.',
-      'Book early — this tour frequently sells out on busy Caribbean cruise days.',
+      'Book early — this tour can book up on busy Caribbean cruise days.',
       'Ideal for families and passengers who prefer minimal physical exertion.',
-      'Return to ship 60–90 minutes before all-aboard even with guaranteed excursions.',
+      'Confirm all-aboard time and keep a personal return buffer even on organised excursions.',
     ],
     relatedGuides: ['harrisons-cave-guide', 'barbados-port-guide', 'one-day-in-barbados-from-a-cruise-ship'],
     relatedTours: ['highlights-of-barbados', 'bajan-paradise', 'mount-gay-rum-distillery-tour'],
@@ -83,7 +83,7 @@ After your cave experience, transportation returns you to the port with time to 
     duration: '6 Hours',
     activityLevel: 'Easy',
     groupSize: 'Standard (20–50 guests)',
-    bookingUrl: 'https://www.shoreexcursionsgroup.com/tour/barbados-beach-day/cabrbeach',
+    supplyReferenceUrl: 'https://www.shoreexcursionsgroup.com/tour/barbados-beach-day/cabrbeach',
     image: '/images/beach-day.jpg',
     imageAlt:
       'Aerial view of a secluded white sand Barbados beach with turquoise Caribbean water, palm trees, and rocky cliffs on a Barbados Beach Day shore excursion from Bridgetown cruise port.',
@@ -121,7 +121,7 @@ Choose from morning or late-morning departures to match your ship's schedule. Gu
     duration: '4 Hours',
     activityLevel: 'Easy',
     groupSize: 'Small (2–20 guests)',
-    bookingUrl: 'https://www.shoreexcursionsgroup.com/tour/highlights-of-barbados/cabrhigh',
+    supplyReferenceUrl: 'https://www.shoreexcursionsgroup.com/tour/highlights-of-barbados/cabrhigh',
     image: '/images/bathsheba-coast.jpg',
     imageAlt:
       'Scenic Bathsheba coastline on the Highlights of Barbados shore excursion from Bridgetown cruise port.',
@@ -159,7 +159,7 @@ At just four hours, this tour leaves room in your day for shopping in Bridgetown
     duration: '6 Hours 30 Minutes',
     activityLevel: 'Moderate',
     groupSize: 'Small (2–20 guests)',
-    bookingUrl: 'https://www.shoreexcursionsgroup.com/tour/bajan-paradise-barbados/cabrparadise',
+    supplyReferenceUrl: 'https://www.shoreexcursionsgroup.com/tour/bajan-paradise-barbados/cabrparadise',
     image: '/images/hero-carlisle-bay.jpg',
     imageAlt:
       'Turquoise Carlisle Bay waters on the Bajan Paradise sightseeing and beach shore excursion from Bridgetown.',
@@ -176,7 +176,7 @@ At just four hours, this tour leaves room in your day for shopping in Bridgetown
 
 It is one of the most popular full-day options for couples and first-time visitors who want more than a beach lounger but less rigour than a dive or fishing charter. A included beverage adds to the relaxed island atmosphere.
 
-With guaranteed return-to-ship service, you can enjoy Barbados with confidence on your Eastern Caribbean itinerary.`,
+Operators usually plan returns around cruise schedules, but keep your own all-aboard buffer.`,
     cruisePassengerTips: [
       'Moderate activity — some walking at scenic stops; bring comfortable shoes and swimwear.',
       'Ideal for couples wanting a romantic mix of culture and beach.',
@@ -197,7 +197,7 @@ With guaranteed return-to-ship service, you can enjoy Barbados with confidence o
     duration: '4 Hours 30 Minutes',
     activityLevel: 'Moderate',
     groupSize: 'Small (2–20 guests)',
-    bookingUrl: 'https://www.shoreexcursionsgroup.com/tour/discover-scuba-barbados/cabrscuba',
+    supplyReferenceUrl: 'https://www.shoreexcursionsgroup.com/tour/discover-scuba-barbados/cabrscuba',
     image: '/images/scuba-diver.jpg',
     imageAlt:
       'Scuba diver exploring Caribbean reef on Discover Scuba Barbados shore excursion from Bridgetown cruise port.',
@@ -235,7 +235,7 @@ If you've ever wanted to breathe underwater in the Caribbean, this is the Barbad
     duration: '5 Hours',
     activityLevel: 'Easy',
     groupSize: 'Private',
-    bookingUrl: 'https://www.shoreexcursionsgroup.com/tour/private-half-day-deep-sea-fishing-charter-barbados/cabrfish',
+    supplyReferenceUrl: 'https://www.shoreexcursionsgroup.com/tour/private-half-day-deep-sea-fishing-charter-barbados/cabrfish',
     image: '/images/fishing-boat.jpg',
     imageAlt:
       'Deep sea fishing boat departing Bridgetown Barbados on a private cruise ship fishing charter shore excursion.',
@@ -273,7 +273,7 @@ Return timing is coordinated with your ship's schedule so you can reel in the ca
     duration: '2 Hours 30 Minutes',
     activityLevel: 'Moderate',
     groupSize: 'Small (2–20 guests)',
-    bookingUrl: 'https://www.shoreexcursionsgroup.com/tour/food-and-heritage-tour-barbados/cabrfood',
+    supplyReferenceUrl: 'https://www.shoreexcursionsgroup.com/tour/food-and-heritage-tour-barbados/cabrfood',
     image: '/images/bajan-food.jpg',
     imageAlt:
       'Traditional Bajan food tasting on a Food and Heritage shore excursion walking tour in Bridgetown Barbados.',
@@ -312,7 +312,7 @@ Walking is moderate — wear comfortable shoes and arrive hungry.`,
     duration: '6 Hours',
     activityLevel: 'Moderate',
     groupSize: 'Standard (20–50 guests)',
-    bookingUrl: 'https://www.shoreexcursionsgroup.com/tour/barbados-beach-day-and-turtle-swim/cabrturtle',
+    supplyReferenceUrl: 'https://www.shoreexcursionsgroup.com/tour/barbados-beach-day-and-turtle-swim/cabrturtle',
     image: '/images/snorkel-carlisle.jpg',
     imageAlt:
       'Snorkeling in clear Carlisle Bay water on a Barbados beach and snorkel shore excursion from Bridgetown cruise port.',
@@ -345,13 +345,13 @@ Because Carlisle Bay sits adjacent to Bridgetown, transfer times are short — g
     title: 'Swim with Turtles Barbados — Carlisle Bay Shore Excursion',
     shortTitle: 'Swim with Turtles Barbados',
     metaDescription:
-      'Swim with sea turtles in Carlisle Bay on a Barbados shore excursion from Bridgetown. Snorkel boat tour with beach time — top-rated turtle experience for cruise passengers.',
+      'Swim with sea turtles in Carlisle Bay on a Barbados shore excursion from Bridgetown. Snorkel boat tour with beach time — popular turtle experience for cruise passengers.',
     price: '$129',
     salePrice: '$99',
     duration: '6 Hours',
     activityLevel: 'Moderate',
     groupSize: 'Standard (20–50 guests)',
-    bookingUrl: 'https://www.shoreexcursionsgroup.com/tour/barbados-beach-day-and-turtle-swim/cabrturtle',
+    supplyReferenceUrl: 'https://www.shoreexcursionsgroup.com/tour/barbados-beach-day-and-turtle-swim/cabrturtle',
     image: '/images/sea-turtle.jpg',
     imageAlt:
       'Green sea turtle swimming in clear turquoise Caribbean water on a Swim with Turtles Barbados shore excursion from Bridgetown cruise port.',
@@ -361,8 +361,8 @@ Because Carlisle Bay sits adjacent to Bridgetown, transfer times are short — g
       'Snorkel boat excursion to swim with sea turtles',
       'Carlisle Bay beach time included',
       'Beverage included; eco-focused nature experience',
-      'Top-rated Barbados excursion for cruise families',
-      'Guaranteed on-time return to Bridgetown pier',
+      'Popular Barbados excursion for cruise families',
+      'Cruise-friendly return planning toward the Bridgetown pier',
     ],
     description: `Swimming with sea turtles ranks among the most memorable experiences in the Caribbean, and Barbados' Carlisle Bay is one of the few places where cruise passengers can reliably encounter these gentle creatures on a half-day shore excursion. Board a snorkel boat from the Bridgetown area for guided turtle encounters in clear, warm water, then unwind on the beach at beautiful Carlisle Bay.
 
@@ -389,7 +389,7 @@ For families, couples, and anyone who has dreamed of swimming beside a sea turtl
     duration: '1–4 Hours (varies by package)',
     activityLevel: 'Easy',
     groupSize: 'Small to Standard',
-    bookingUrl: 'https://www.shoreexcursionsgroup.com/port/barbados-shore-excursions',
+    supplyReferenceUrl: 'https://www.shoreexcursionsgroup.com/port/barbados-shore-excursions',
     image: '/images/mount-gay-rum.jpg',
     imageAlt:
       'Mount Gay Rum barrels and tasting room on a Barbados rum distillery shore excursion from Bridgetown cruise port.',

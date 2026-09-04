@@ -34,6 +34,13 @@ const articleSchema = {
 
 const relatedTourData = guide.relatedTours.map((s) => getTourBySlug(s)).filter(Boolean);
 const relatedGuideData = guide.relatedGuides.map((s) => getGuideBySlug(s)).filter(Boolean);
+
+const primaryCta = guide.commercialBridge
+  ? { label: guide.commercialBridge.ctaLabel, href: `/${guide.commercialBridge.tourSlug}` }
+  : { label: 'Best Shore Excursions', href: '/best-barbados-shore-excursions' };
+const secondaryCta = guide.commercialBridge
+  ? { label: 'Best Shore Excursions', href: '/best-barbados-shore-excursions' }
+  : { label: 'Port Guide', href: '/barbados-port-guide' };
 ---
 
 <Hero
@@ -42,8 +49,8 @@ const relatedGuideData = guide.relatedGuides.map((s) => getGuideBySlug(s)).filte
   image={guide.image}
   imageAlt={guide.imageAlt}
   compact={true}
-  primaryCta={{ label: 'Best Shore Excursions', href: '/best-barbados-shore-excursions' }}
-  secondaryCta={{ label: 'Port Guide', href: '/barbados-port-guide' }}
+  primaryCta={primaryCta}
+  secondaryCta={secondaryCta}
 />
 
 <div class="page-content">
@@ -62,6 +69,18 @@ const relatedGuideData = guide.relatedGuides.map((s) => getGuideBySlug(s)).filte
         <p>{section.content}</p>
       </section>
     ))}
+
+    {guide.commercialBridge && (
+      <aside class="commercial-bridge" aria-label="Related excursion">
+        <h2>{guide.commercialBridge.heading}</h2>
+        <p>{guide.commercialBridge.body}</p>
+        <p>
+          <a class="btn btn-primary" href={`/${guide.commercialBridge.tourSlug}`}>
+            {guide.commercialBridge.ctaLabel}
+          </a>
+        </p>
+      </aside>
+    )}
 
     {relatedTourData.length > 0 && (
       <section>

@@ -10,16 +10,22 @@ interface Props {
 
 const {
   title = 'Ready to Explore Barbados from Bridgetown?',
-  text = 'Browse top-rated Barbados shore excursions with guaranteed return to your cruise ship. Book early — popular tours sell out on busy Caribbean port days.',
+  text = 'Browse popular Barbados shore excursions with cruise-friendly return planning. On busy ship days, plan early if a specific departure matters to you.',
   ctaLabel = 'View All Barbados Tours',
-  ctaHref = SITE.affiliateBase,
+  ctaHref = SITE.bookingHubPath,
 } = Astro.props;
+
+const isExternal = ctaHref.startsWith('http');
 ---
 
 <section class="cta-band">
   <div class="container">
     <h2>{title}</h2>
     <p>{text}</p>
-    <a href={ctaHref} class="btn btn-primary" target="_blank" rel="noopener sponsored">{ctaLabel}</a>
+    <a
+      href={ctaHref}
+      class="btn btn-primary"
+      {...(isExternal ? { target: '_blank', rel: 'noopener' } : {})}
+    >{ctaLabel}</a>
   </div>
 </section>

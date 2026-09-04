@@ -21,7 +21,7 @@ const { title, subtitle, image, imageAlt, compact = false, primaryCta, secondary
     {(primaryCta || secondaryCta) && (
       <div class="btn-group">
         {primaryCta && (
-          <a href={primaryCta.href} class="btn btn-primary" target={primaryCta.href.startsWith('http') ? '_blank' : undefined} rel={primaryCta.href.startsWith('http') ? 'noopener sponsored' : undefined}>
+          <a href={primaryCta.href} class="btn btn-primary" target={primaryCta.href.startsWith('http') ? '_blank' : undefined} rel={primaryCta.href.startsWith('http') ? 'noopener' : undefined}>
             {primaryCta.label}
           </a>
         )}

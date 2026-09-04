@@ -1,0 +1,74 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { getTourBySlug } from '../../../data/tours';
+import { SITE } from '../../../data/site';
+import { REQUEST_COPY } from '../../../../shared/world-booking/copy';
+import { HARRISON_CANCELLATION_COPY } from '../../../../shared/destinations/barbados-products';
+
+export function getStaticPaths() {
+  return ['harrisons-cave-tour'].map((slug) => ({ params: { slug } }));
+}
+
+const { slug } = Astro.params;
+const tour = getTourBySlug(slug!);
+if (!tour) return Astro.redirect('/');
+---
+
+<BaseLayout
+  title={`Payment received — ${tour.shortTitle}`}
+  description="Payment received for your Barbados Shore Excursion request. Confirmation follows once your places are arranged."
+>
+  <section class="section">
+    <div class="container prose" style="max-width: 40rem;">
+      <p class="section-label">Barbados Shore Excursion</p>
+      <h1>Payment received</h1>
+      <p>
+        We've received your payment and your request for <strong>{tour.shortTitle}</strong>.
+        This is not a booking confirmation yet.
+      </p>
+
+      <div class="booking-status-banner" role="status" id="received-summary">
+        <p><strong>{REQUEST_COPY.paymentSuccessfulLabel}</strong> · {REQUEST_COPY.awaitingConfirmationLabel}</p>
+        <p id="received-ref-line" hidden>
+          Booking reference: <strong id="received-ref"></strong>
+        </p>
+      </div>
+
+      <h2>What happens next</h2>
+      <ul>
+        <li>After payment, we'll arrange your excursion and send your confirmation as soon as it is confirmed.</li>
+        <li>If we're unable to confirm your excursion, you'll receive a full refund.</li>
+        <li>Keep your booking reference handy if you need to contact us.</li>
+      </ul>
+
+      <h2>Cancellation</h2>
+      <p>{HARRISON_CANCELLATION_COPY.customerCancellation}</p>
+
+      <p>
+        Questions? Email
+        <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+      </p>
+
+      <p class="btn-group">
+        <a class="btn btn-secondary" href={`/${tour.slug}`}>Back to tour</a>
+        <a class="btn btn-primary" href={`mailto:${SITE.email}`}>Contact us</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  (() => {
+    const params = new URLSearchParams(window.location.search);
+    const ref = (params.get('ref') || '').trim();
+    // Only show safe booking references (Barbados prefix). Never echo Stripe session IDs.
+    if (/^W2BSE-[A-Z0-9]+$/i.test(ref)) {
+      const line = document.getElementById('received-ref-line');
+      const el = document.getElementById('received-ref');
+      if (line && el) {
+        el.textContent = ref.toUpperCase();
+        line.hidden = false;
+      }
+    }
+  })();
+</script>

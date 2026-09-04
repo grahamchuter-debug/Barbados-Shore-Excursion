@@ -78,24 +78,37 @@ const faqSchema = {
 
 <BaseLayout
   title="Barbados Shore Excursions — Best Tours from Bridgetown Cruise Port"
-  description="Plan the perfect Barbados port day from Bridgetown. Top shore excursions — Harrison's Cave, Carlisle Bay beaches, swim with turtles, rum tours, and culture. Cruise passenger guides and guaranteed return-to-ship tours."
+  description="Plan a Barbados port day from Bridgetown: Harrison's Cave, Carlisle Bay beaches, turtle snorkels, rum and culture — with honest guides and on-site booking when products are enabled."
   schema={[homepageSchema, faqSchema]}
 >
   <Hero
-    title="Best Barbados Shore Excursions for Cruise Passengers"
-    subtitle="Arriving at Bridgetown cruise port? Discover top-rated tours, port guides, and insider tips for a safe, unforgettable Caribbean port day in Barbados."
+    title="Barbados Shore Excursions for Cruise Passengers"
+    subtitle="Independent Bridgetown planning guides plus organised shore excursions — compare options, then request booking with Barbados Shore Excursion when checkout is available."
     image="/images/hero-carlisle-bay.jpg"
-    imageAlt="Turquoise Carlisle Bay Barbados beach near Bridgetown cruise port for shore excursion passengers."
+    imageAlt="Barbados beach near Bridgetown cruise port for shore excursion passengers."
     primaryCta={{ label: 'Browse Top Excursions', href: '/best-barbados-shore-excursions' }}
-    secondaryCta={{ label: 'Bridgetown Port Guide', href: '/barbados-port-guide' }}
+    secondaryCta={{ label: 'Harrison\'s Cave Guide', href: '/harrisons-cave-guide' }}
   />
+
+  <section class="section" style="padding-top: 1.5rem; padding-bottom: 0.5rem;">
+    <div class="container">
+      <div class="decision-chips" aria-label="Quick decisions">
+        <a class="decision-chip" href="/best-barbados-shore-excursions">Best excursions</a>
+        <a class="decision-chip" href="/harrisons-cave-guide">Harrison's Cave</a>
+        <a class="decision-chip" href="/harrisons-cave-tour">Cave tour</a>
+        <a class="decision-chip" href="/oistins-fish-fry-guide">Oistins tips</a>
+        <a class="decision-chip" href="/barbados-port-guide">Port guide</a>
+        <a class="decision-chip" href="/contact">Contact</a>
+      </div>
+    </div>
+  </section>
 
   <section class="section">
     <div class="container">
       <div class="section-header">
-        <span class="section-label">Shore Excursions Group</span>
-        <h2>Best Barbados Shore Excursions</h2>
-        <p>Top-rated tours for cruise passengers docking at Bridgetown — book with confidence and guaranteed return to your ship.</p>
+        <span class="section-label">Organised excursions</span>
+        <h2>Popular Barbados Shore Excursions</h2>
+        <p>Cruise-friendly options from Bridgetown — compare here. Direct booking opens product by product after commercial details are verified.</p>
       </div>
       <div class="tour-grid">
         {tours.map((tour) => <TourCard tour={tour} />)}
@@ -294,7 +307,7 @@ const faqSchema = {
           <h3>Carlisle Bay</h3>
           <p>
             The #1 choice for cruise passengers. Walk or taxi from port, rent loungers at Savvy on the Bay or
-            Boatyard, and snorkel shipwrecks in calm water. Book the <a href="/barbados-beach-day">Barbados Beach Day</a> excursion for guaranteed access.
+            Boatyard, and snorkel shipwrecks in calm water. Book the <a href="/barbados-beach-day">Barbados Beach Day</a> excursion for operator-planned access.
           </p>
           <h3>Brownes Beach</h3>
           <p>
@@ -352,7 +365,7 @@ const faqSchema = {
         <details class="faq-item">
           <summary>How far is Harrison's Cave from the cruise port?</summary>
           <div class="faq-answer">
-            Harrison's Cave is roughly 7 miles (11 km) inland — expect 25–30 minutes by tour bus or taxi. Book the <a href="/harrisons-cave-tour">Harrison's Cave Tour</a> for guaranteed round-trip timing.
+            Harrison's Cave is roughly 7 miles (11 km) inland — expect 25–30 minutes by tour bus or taxi. Book the <a href="/harrisons-cave-tour">Harrison's Cave Tour</a> for operator-planned round-trip timing.
           </div>
         </details>
         <details class="faq-item">

@@ -1,0 +1,36 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "barbados-bookings-test",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-07-07",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true
+  },
+  "dev": {
+    "ip": "localhost",
+    "port": 8789,
+    "local_protocol": "http"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "barbados-bookings-test",
+      "database_id": "c7ab47c3-c749-4d0f-824f-c1ad9028cbcf",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    "PAYMENTS_MODE": "test",
+    "BOOKINGS_ENABLED": "true",
+    "EMAIL_SENDING_ENABLED": "false",
+    "EMAIL_FROM": "bookings@notifications.wowatour.com",
+    "EMAIL_FROM_NAME": "Barbados Shore Excursion",
+    "EMAIL_REPLY_TO": "hello@barbadosshoreexcursion.com",
+    "CORS_ALLOWED_ORIGINS": "http://localhost:4321,http://127.0.0.1:4321,https://barbadosshoreexcursion.com,https://www.barbadosshoreexcursion.com",
+    "SITE_BASE_URL": "https://barbadosshoreexcursion.com",
+    "ORIGINATING_SITE": "barbadosshoreexcursion.com",
+    "ORIGINATING_PORT": "Bridgetown, Barbados",
+    "OPERATOR_PORTAL_BASE_URL": "https://barbados-bookings-test.dark-violet-8d91.workers.dev"
+  }
+}

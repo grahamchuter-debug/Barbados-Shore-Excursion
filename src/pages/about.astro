@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout title={`About — ${SITE.name}`} description="Independent Barbados shore excursion guides for cruise passengers at Bridgetown. Editorial planning with on-site booking when products are enabled.">
+  <section class="section">
+    <div class="container prose" style="max-width: 42rem;">
+      <h1>About</h1>
+      <p>
+        Barbados Shore Excursion helps cruise passengers plan Bridgetown port days — caves, beaches, turtles, rum and culture —
+        with practical timing notes and honest cruise-day constraints.
+      </p>
+      <p>
+        When direct booking is enabled for a product, customers pay Barbados Shore Excursion. Payment receives a booking request;
+        confirmation is emailed separately after we arrange the excursion with third-party operators. Payment does not mean the
+        tour is confirmed.
+      </p>
+      <p>
+        <strong>Needs Graham/ChatGPT approval:</strong> exact agency/operator legal wording before live payment launch.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

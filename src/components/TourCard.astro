@@ -1,5 +1,6 @@
 ---
 import type { Tour } from '../data/tours';
+import { publicTourCta } from '../data/commercial';
 import Badge from './Badge.astro';
 
 interface Props {
@@ -9,6 +10,7 @@ interface Props {
 
 const { tour, excerpt } = Astro.props;
 const text = excerpt ?? tour.highlights[0];
+const cta = publicTourCta(tour.slug);
 ---
 
 <article class="tour-card">
@@ -22,7 +24,7 @@ const text = excerpt ?? tour.highlights[0];
       {tour.badges.slice(0, 2).map((b) => (
         <Badge type="best" label={b} />
       ))}
-      {tour.returnToShip && <Badge type="ship" label="Return To Ship On Time" />}
+      {tour.returnToShip && <Badge type="ship" label="Cruise-friendly timing" />}
     </div>
     <h3><a href={`/${tour.slug}`}>{tour.shortTitle}</a></h3>
     <div class="tour-meta">
@@ -41,7 +43,7 @@ const text = excerpt ?? tour.highlights[0];
     <p>{text}</p>
     <div class="tour-card-footer">
       <a href={`/${tour.slug}`} class="btn btn-secondary">Learn More</a>
-      <a href={tour.bookingUrl} class="btn btn-primary" target="_blank" rel="noopener sponsored">Book Now</a>
+      <a href={cta.href} class="btn btn-primary">{cta.label}</a>
     </div>
   </div>
 </article>

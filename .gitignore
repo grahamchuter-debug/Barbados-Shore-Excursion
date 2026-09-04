@@ -13,6 +13,9 @@ pnpm-debug.log*
 # environment variables
 .env
 .env.production
+.env.*
+workers/**/.dev.vars
+workers/**/.wrangler/
 
 # macOS
 .DS_Store
@@ -25,3 +28,10 @@ pnpm-debug.log*
 
 # Astro
 .astro/
+
+# Local Phase 6 QA
+_local-quarantine-images/
+dist/
+
+# Local image quarantine
+public/images/_quarantine/

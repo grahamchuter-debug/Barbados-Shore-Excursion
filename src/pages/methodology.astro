@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout
+  title={`Methodology — ${SITE.name}`}
+  description="How Barbados Shore Excursion writes guides, shows prices, and handles bookings."
+>
+  <section class="section">
+    <div class="container prose" style="max-width: 42rem;">
+      <h1>Methodology</h1>
+      <p>
+        Guides prioritise cruise-day usefulness: pier logistics, timing honesty, and what to verify on the day.
+        Display prices on product pages may be legacy editorial figures until Graham verifies selling prices for
+        checkout.
+      </p>
+      <p>
+        Direct booking (when enabled) uses Stripe Hosted Checkout. Server-side configuration sets charge amounts —
+        not client-supplied prices. Payment success creates a booking request awaiting fulfilment; it is not instant
+        supplier confirmation.
+      </p>
+      <p>
+        Third-party operators may fulfil excursions. We do not publish intermediary supply links as customer checkout.
+      </p>
+      <p><strong>Needs Graham/ChatGPT approval:</strong> public legal role wording before live payment.</p>
+    </div>
+  </section>
+</BaseLayout>

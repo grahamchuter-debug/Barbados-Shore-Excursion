@@ -2,6 +2,7 @@
 import type { Tour } from '../data/tours';
 import { getTourBySlug } from '../data/tours';
 import { getGuideBySlug } from '../data/guides';
+import { publicTourCta, getCommercialProduct } from '../data/commercial';
 import Hero from './Hero.astro';
 import Badge from './Badge.astro';
 import CTABand from './CTABand.astro';
@@ -13,6 +14,16 @@ interface Props {
 }
 
 const { tour } = Astro.props;
+const cta = publicTourCta(tour.slug);
+const commercial = getCommercialProduct(tour.slug);
+const isHarrison = tour.slug === 'harrisons-cave-tour';
+const priceLabel = isHarrison
+  ? 'Adults (12+) $142'
+  : (tour.salePrice ?? tour.price);
+const offerUrl = `${SITE.url}/${tour.slug}`;
+const schemaPrice = isHarrison
+  ? '142'
+  : (tour.salePrice?.replace('$', '') ?? tour.price.replace('From ', '').replace('$', '').replace(',', ''));
 
 const tourSchema = {
   '@context': 'https://schema.org',
@@ -23,15 +34,17 @@ const tourSchema = {
   touristType: 'Cruise passengers',
   provider: {
     '@type': 'TravelAgency',
-    name: 'Shore Excursions Group',
-    url: tour.bookingUrl,
+    name: SITE.name,
+    url: SITE.url,
   },
   offers: {
     '@type': 'Offer',
-    price: tour.salePrice?.replace('$', '') ?? tour.price.replace('From ', '').replace('$', ''),
+    price: schemaPrice,
     priceCurrency: 'USD',
-    url: tour.bookingUrl,
-    availability: 'https://schema.org/InStock',
+    url: offerUrl,
+    availability: commercial?.publicBookingStatus === 'BOOKING_ENABLED'
+      ? 'https://schema.org/InStock'
+      : 'https://schema.org/PreOrder',
   },
   itinerary: {
     '@type': 'ItemList',
@@ -55,6 +68,13 @@ const breadcrumbSchema = {
 
 const relatedTourData = tour.relatedTours.map((s) => getTourBySlug(s)).filter(Boolean);
 const relatedGuideData = tour.relatedGuides.map((s) => getGuideBySlug(s)).filter(Boolean);
+
+const heroCtaLabel =
+  commercial?.publicBookingStatus === 'BOOKING_ENABLED'
+    ? `Book from ${priceLabel}`
+    : commercial?.publicBookingStatus === 'PRODUCTION_READY_LOCKED' || commercial?.publicBookingStatus === 'BOOKING_PREVIEW'
+      ? `Request this excursion · ${priceLabel}`
+      : `Plan this excursion · ${priceLabel}`;
 ---
 
 <Hero
@@ -63,8 +83,12 @@ const relatedGuideData = tour.relatedGuides.map((s) => getGuideBySlug(s)).filter
   image={tour.image}
   imageAlt={tour.imageAlt}
   compact={true}
-  primaryCta={{ label: `Book from ${tour.salePrice ?? tour.price}`, href: tour.bookingUrl }}
-  secondaryCta={{ label: 'Port Guide', href: '/barbados-port-guide' }}
+  primaryCta={{ label: heroCtaLabel, href: cta.href }}
+  secondaryCta={
+    tour.slug === 'harrisons-cave-tour'
+      ? { label: "Harrison's Cave Guide", href: '/harrisons-cave-guide' }
+      : { label: 'Port Guide', href: '/barbados-port-guide' }
+  }
 />
 
 <div class="page-content">
@@ -77,7 +101,7 @@ const relatedGuideData = tour.relatedGuides.map((s) => getGuideBySlug(s)).filter
 
     <div class="badge-row">
       {tour.badges.map((b) => <Badge type="best" label={b} />)}
-      {tour.returnToShip && <Badge type="ship" label="Return To Ship On Time" />}
+      {tour.returnToShip && <Badge type="ship" label="Cruise-friendly timing" />}
       <Badge type="level" label={tour.activityLevel} level={tour.activityLevel.toLowerCase() as 'easy' | 'moderate'} />
     </div>
 
@@ -101,12 +125,38 @@ const relatedGuideData = tour.relatedGuides.map((s) => getGuideBySlug(s)).filter
         </div>
 
         <p>
-          <strong>Duration:</strong> {tour.duration} · <strong>Group size:</strong> {tour.groupSize} ·
-          <strong> Price:</strong> {tour.salePrice ? `${tour.salePrice} (was ${tour.price})` : tour.price}
+          <strong>Duration:</strong> {tour.duration} · <strong>Group size:</strong> {tour.groupSize}
         </p>
+        {isHarrison ? (
+          <div class="price-bands">
+            <h3>Prices (USD)</h3>
+            <ul>
+              <li>Adults (12+) — $142</li>
+              <li>Children (3–11) — $122</li>
+              <li>Infants (0–2) — Free</li>
+            </ul>
+            <p class="field-hint">
+              Free cancellation up to 7 days before your excursion. Cancellations made within 7 days of departure are
+              non-refundable. If we are unable to confirm your excursion after payment, you will receive a full refund.
+            </p>
+          </div>
+        ) : (
+          <p>
+            <strong> Price:</strong> {tour.salePrice ? `${tour.salePrice} (was ${tour.price})` : tour.price}
+          </p>
+        )}
+
+        {(commercial?.publicBookingStatus === 'BOOKING_PREVIEW' ||
+          commercial?.publicBookingStatus === 'PRODUCTION_READY_LOCKED') && (
+          <p class="booking-preview-note">
+            You book through Barbados Shore Excursion. After payment, we'll arrange your excursion and send your
+            confirmation as soon as it is confirmed. If we're unable to confirm your excursion, you'll receive a full
+            refund. Online card checkout remains locked until launch.
+          </p>
+        )}
 
         <div class="btn-group">
-          <a href={tour.bookingUrl} class="btn btn-primary" target="_blank" rel="noopener sponsored">Book This Excursion</a>
+          <a href={cta.href} class="btn btn-primary">{cta.label}</a>
           <a href="/barbados-port-guide" class="btn btn-secondary">Bridgetown Port Guide</a>
           <a href="/one-day-in-barbados-from-a-cruise-ship" class="btn btn-secondary">One Day Itineraries</a>
         </div>
@@ -128,8 +178,8 @@ const relatedGuideData = tour.relatedGuides.map((s) => getGuideBySlug(s)).filter
           </div>
           <div class="snapshot-box">
             <div class="icon">🚢</div>
-            <h3>Ship Guarantee</h3>
-            <p>On-time return to Bridgetown pier</p>
+            <h3>Cruise-friendly</h3>
+            <p>Organised return planning toward Bridgetown pier</p>
           </div>
         </div>
       </aside>
@@ -158,10 +208,20 @@ const relatedGuideData = tour.relatedGuides.map((s) => getGuideBySlug(s)).filter
 </div>
 
 <CTABand
-  title={`Book ${tour.shortTitle} for Your Barbados Cruise Day`}
-  text="Reserve your spot before your ship arrives in Bridgetown. Guaranteed return to ship on all Shore Excursions Group Barbados tours."
-  ctaLabel="Book Now"
-  ctaHref={tour.bookingUrl}
+  title={
+    commercial?.publicBookingStatus === 'BOOKING_PREVIEW' ||
+    commercial?.publicBookingStatus === 'PRODUCTION_READY_LOCKED' ||
+    commercial?.publicBookingStatus === 'BOOKING_ENABLED'
+      ? `Request ${tour.shortTitle} for your Barbados cruise day`
+      : `Plan ${tour.shortTitle} for your Barbados cruise day`
+  }
+  text={
+    commercial?.publicBookingStatus === 'PRODUCTION_READY_LOCKED' || commercial?.publicBookingStatus === 'BOOKING_PREVIEW'
+      ? 'After payment opens, we arrange your excursion and email confirmation separately. Unable to confirm means a full refund.'
+      : 'Compare cruise-friendly options and plan your Bridgetown port day with a return buffer before all-aboard.'
+  }
+  ctaLabel={cta.label}
+  ctaHref={cta.href}
 />
 
 <script type="application/ld+json" set:html={JSON.stringify(tourSchema)} />
