@@ -151,7 +151,13 @@ const heroCtaLabel =
           <p class="booking-preview-note">
             You book through Barbados Shore Excursion. After payment, we'll arrange your excursion and send your
             confirmation as soon as it is confirmed. If we're unable to confirm your excursion, you'll receive a full
-            refund. Online card checkout remains locked until launch.
+            refund.
+          </p>
+        )}
+        {commercial?.publicBookingStatus === 'BOOKING_ENABLED' && (
+          <p class="booking-preview-note">
+            After payment, we'll arrange your excursion and send your confirmation as soon as it is confirmed.
+            If we're unable to confirm your excursion, you'll receive a full refund.
           </p>
         )}
 
@@ -216,7 +222,9 @@ const heroCtaLabel =
       : `Plan ${tour.shortTitle} for your Barbados cruise day`
   }
   text={
-    commercial?.publicBookingStatus === 'PRODUCTION_READY_LOCKED' || commercial?.publicBookingStatus === 'BOOKING_PREVIEW'
+    commercial?.publicBookingStatus === 'BOOKING_ENABLED'
+      ? 'After payment, we arrange your excursion and email confirmation separately. Unable to confirm means a full refund.'
+      : commercial?.publicBookingStatus === 'PRODUCTION_READY_LOCKED' || commercial?.publicBookingStatus === 'BOOKING_PREVIEW'
       ? 'After payment opens, we arrange your excursion and email confirmation separately. Unable to confirm means a full refund.'
       : 'Compare cruise-friendly options and plan your Bridgetown port day with a return buffer before all-aboard.'
   }

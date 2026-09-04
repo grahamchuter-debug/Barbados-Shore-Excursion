@@ -88,7 +88,7 @@ export const COMMERCIAL_PRODUCTS: readonly CommercialProduct[] = [
     barbadosExactMarginKnown: false,
     segFulfilmentRouteReady: true,
     manualFulfilmentPractical: true,
-    publicBookingStatus: "PRODUCTION_READY_LOCKED",
+    publicBookingStatus: "BOOKING_ENABLED",
     maxGuestsKnown: true,
     minGuestsKnown: true,
     maxGuestsPerBooking: 10,
@@ -99,7 +99,7 @@ export const COMMERCIAL_PRODUCTS: readonly CommercialProduct[] = [
     recommendedStatus: "READY_FOR_TEST",
     confidence: "high",
     notes:
-      "Phase 6G PRODUCTION_READY_LOCKED. Ages Adult 12+ / Child 3–11 / Infant 0–2. ≥1 adult · max 10. Cancel wording approved. SEG net UNKNOWN. Margin UNKNOWN (not a technical blocker). Live checkout remains locked until Phase 6H.",
+      "Phase 6H BOOKING_ENABLED — controlled live unlock. Ages Adult 12+ / Child 3–11 / Infant 0–2. ≥1 adult · max 10. Cancel wording approved. SEG net UNKNOWN. Margin UNKNOWN. Other nine remain EDITORIAL_ONLY.",
   },
   {
     productId: "barbados-beach-day",

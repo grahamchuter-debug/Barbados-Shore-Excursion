@@ -57,11 +57,29 @@ function jsonReq(url: string, body: unknown) {
   });
 }
 
-test("LIVE_PAYMENTS_CODE_ENABLED is false for Barbados", () => {
-  assert.equal(LIVE_PAYMENTS_CODE_ENABLED, false);
+test("LIVE_PAYMENTS_CODE_ENABLED is true for Barbados Phase 6H", () => {
+  assert.equal(LIVE_PAYMENTS_CODE_ENABLED, true);
 });
 
-test("live checkout blocked by code flag", () => {
+test("live checkout still blocked without unlock phrase", () => {
+  const product = findBarbadosBookingProduct("harrisons-cave-tour")!;
+  const block = liveCheckoutBlock(
+    {
+      PAYMENTS_MODE: "live",
+      LIVE_PAYMENTS_UNLOCK: "WRONG",
+      BOOKINGS_ENABLED: "true",
+      STRIPE_SECRET_KEY: "sk_live_fake",
+      STRIPE_WEBHOOK_SECRET: "whsec_fake",
+      SITE_BASE_URL: "https://barbadosshoreexcursion.com",
+      DB: {} as D1Database,
+    },
+    product,
+  );
+  assert.ok(block);
+  assert.equal(block?.code, "LIVE_UNLOCK_REQUIRED");
+});
+
+test("live checkout passes gate when unlock + live secret present", () => {
   const product = findBarbadosBookingProduct("harrisons-cave-tour")!;
   const block = liveCheckoutBlock(
     {
@@ -75,8 +93,7 @@ test("live checkout blocked by code flag", () => {
     },
     product,
   );
-  assert.ok(block);
-  assert.equal(block?.code, "LIVE_PAYMENTS_BLOCKED");
+  assert.equal(block, null);
 });
 
 test("BOOKINGS_ENABLED=false kill switch", () => {

@@ -9,6 +9,8 @@ export const SITE = {
   /** Public commercial entry — on-site, not third-party checkout. */
   bookingHubPath: '/best-barbados-shore-excursions',
   contactPath: '/contact',
+  /** Production booking Worker (CORS-restricted to apex/www). */
+  bookingsApiUrl: 'https://barbados-bookings-prod.dark-violet-8d91.workers.dev',
 } as const;
 
 /** Editorial distance notes — confirm on the day; traffic and meeting points vary. */
