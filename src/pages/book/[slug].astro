@@ -143,7 +143,7 @@ const maxGuests = product.capacity.maxGuestsPerBooking;
           >
             <fieldset>
               <legend>Date / cruise</legend>
-              <label>
+              <label for="cruise_date">
                 Excursion date
                 <input type="date" name="cruise_date" id="cruise_date" required min="2026-09-01" max="2028-12-31" />
               </label>
@@ -251,6 +251,8 @@ const maxGuests = product.capacity.maxGuestsPerBooking;
 </BaseLayout>
 
 <script>
+  import { openNativeDatePicker } from '../../../shared/world-booking/date-picker';
+
   const form = document.getElementById('barbados-booking-form');
   if (form) {
     const adultRate = Number(form.dataset.adult || 0);
@@ -262,6 +264,16 @@ const maxGuests = product.capacity.maxGuestsPerBooking;
     const productId = form.dataset.productId || '';
     const errEl = document.getElementById('booking-error');
     const submitBtn = document.getElementById('booking-submit');
+
+    // Full-field date control: open native picker from any click/tap on the field.
+    const cruiseDateInput = document.getElementById('cruise_date');
+    if (cruiseDateInput instanceof HTMLInputElement) {
+      const dateField = cruiseDateInput.closest('label') ?? cruiseDateInput;
+      dateField.addEventListener('pointerdown', (event) => {
+        if (event.button !== 0) return;
+        openNativeDatePicker(cruiseDateInput, { clickFallback: false });
+      });
+    }
 
     function num(id, fallback = 0) {
       const el = document.getElementById(id);
@@ -455,6 +467,9 @@ const maxGuests = product.capacity.maxGuestsPerBooking;
     width: 100%;
     max-width: 100%;
     box-sizing: border-box;
+  }
+  .booking-form input[type="date"] {
+    cursor: pointer;
   }
   .field-hint { font-size: 0.85rem; opacity: 0.85; margin: 0.25rem 0 0.75rem; }
   .booking-review {

@@ -65,4 +65,17 @@ describe("openNativeDatePicker", () => {
     openNativeDatePicker(input);
     assert.equal(clicked, true);
   });
+
+  it("skips click fallback when clickFallback is false", () => {
+    let clicked = false;
+    const input = {
+      focus() {},
+      click() {
+        clicked = true;
+      },
+    } as HTMLInputElement;
+
+    openNativeDatePicker(input, { clickFallback: false });
+    assert.equal(clicked, false);
+  });
 });
