@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout
+  title={`Page not found — ${SITE.name}`}
+  description="That page is not part of the Barbados Shore Excursion cruise planning guide."
+  omitCanonical={true}
+  robots="noindex, follow"
+>
+  <section class="section">
+    <div class="container prose" style="max-width: 42rem; text-align: center;">
+      <p class="eyebrow" style="letter-spacing: 0.12em; text-transform: uppercase; font-size: 0.75rem; color: var(--accent, #0e7490); font-weight: 600;">
+        404
+      </p>
+      <h1>Page not found</h1>
+      <p>
+        That URL is not part of this Barbados / Bridgetown cruise planning guide. Try one of the links below,
+        or email <a href={`mailto:${SITE.email}`}>{SITE.email}</a> if you need help.
+      </p>
+      <p style="display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; margin-top: 1.5rem;">
+        <a class="nav-cta" href="/">Home</a>
+        <a href="/barbados-port-guide/">Port guide</a>
+        <a href="/best-barbados-shore-excursions/">Shore excursions</a>
+        <a href="/harrisons-cave-tour/">Harrison's Cave</a>
+        <a href="/one-day-in-barbados-from-a-cruise-ship/">One day in Barbados</a>
+        <a href="/contact/">Contact</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>

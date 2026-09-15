@@ -331,7 +331,7 @@ Spot tropical fish, rays, and — with luck — sea turtles in remarkably clear 
 
 Because Carlisle Bay sits adjacent to Bridgetown, transfer times are short — giving you maximum time in the water.`,
     cruisePassengerTips: [
-      'Carlisle Bay is 1.5 miles from the cruise terminal — one of the closest top snorkel sites in the Caribbean.',
+      'Carlisle Bay is about 1.5 miles from the Bridgetown cruise terminal — a short transfer for a major snorkel stop on a Barbados call.',
       'Bring reef-safe sunscreen, towel, and optional underwater camera.',
       'Moderate activity — comfortable swimming ability recommended.',
       'Shipwreck snorkel sites are typically 10–40 feet deep; life jackets available.',
