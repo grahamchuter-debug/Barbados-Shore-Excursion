@@ -41,7 +41,7 @@ export const tours: Tour[] = [
     shortTitle: "Harrison's Cave Tour",
     metaDescription:
       "Discover Harrison's Cave by electric tram on a three-hour shore excursion from Bridgetown, with illuminated caverns, underground streams and limestone formations.",
-    price: 'Adults (12+) $142 · Children (3–11) $122 · Infants (0–2) Free',
+    price: 'Adults (12+) $142 · Children (3–11) $122',
     duration: '3 hours',
     activityLevel: 'Easy',
     groupSize: 'Up to 10 guests per booking',
@@ -113,7 +113,7 @@ Choose from morning or late-morning departures to match your ship's schedule. Gu
     shortTitle: 'Small Group Highlights of Barbados',
     metaDescription:
       'A four-hour small group excursion from Bridgetown to Cherry Tree Hill, Morgan Lewis Windmill, Bathsheba, St John\'s Parish Church and the Garrison.',
-    price: 'Adults (13+) $120 · Children (3–12) $77 · Infants (0–2) Free',
+    price: 'Adults (13+) $120 · Children (3–12) $77',
     duration: '4 hours',
     activityLevel: 'Easy',
     groupSize: 'Small',
@@ -149,7 +149,7 @@ At just four hours, this tour leaves room in your day for shopping in Bridgetown
     shortTitle: 'Bajan Paradise',
     metaDescription:
       'A small group day from Bridgetown that combines Cherry Tree Hill, Bathsheba and St John\'s Parish Church with about two hours at Carlisle Bay.',
-    price: 'Adults (13+) $121 · Children (3–12) $98 · Infants (0–2) Free',
+    price: 'Adults (13+) $121 · Children (3–12) $98',
     duration: '6 hours 30 minutes',
     activityLevel: 'Moderate',
     groupSize: 'Small',
@@ -337,13 +337,13 @@ Because Carlisle Bay sits adjacent to Bridgetown, transfer times are short — g
     shortTitle: 'Barbados Beach Day & Turtle Swim',
     metaDescription:
       'A Carlisle Bay beach day from Bridgetown with a 90-minute snorkelling boat trip, a historic shipwreck and the chance to see sea turtles. Wildlife is not guaranteed.',
-    price: 'Adults (13+) $104 · Children (3–12) $76 · Infants (0–2) Free',
+    price: 'Adults (13+) $139 · Children (3–12) $76',
     duration: '6 hours',
     activityLevel: 'Moderate',
     groupSize: 'Standard',
     supplyReferenceUrl: 'https://www.shoreexcursionsgroup.com/tour/barbados-beach-day-and-turtle-swim/cabrturtle',
-    image: '/images/hawksbill-turtle.jpg',
-    imageAlt: 'A hawksbill turtle underwater. This photograph was taken off Saba and shows the animal, not a Carlisle Bay sighting.',
+    image: '/images/carlisle-bay-overview.jpg',
+    imageAlt: 'Carlisle Bay, Barbados, the beach and water for this excursion.',
     badges: ['Best Turtle Swim'],
     returnToShip: true,
     highlights: [

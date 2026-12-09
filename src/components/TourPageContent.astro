@@ -9,6 +9,7 @@ import CTABand from './CTABand.astro';
 import TourCard from './TourCard.astro';
 import { SITE } from '../data/site';
 import { goldFor } from '../data/gold';
+import BookWithConfidence from './BookWithConfidence.astro';
 
 interface Props {
   tour: Tour;
@@ -133,6 +134,7 @@ const heroCtaLabel =
               {gold.supporting.map((picture) => (
                 <figure>
                   <img src={picture.src} alt={picture.alt} width="960" height="640" loading="lazy" decoding="async" />
+                  <figcaption>{picture.alt}</figcaption>
                 </figure>
               ))}
             </div>
@@ -204,11 +206,8 @@ const heroCtaLabel =
             refund.
           </p>
         )}
-        {commercial?.publicBookingStatus === 'BOOKING_ENABLED' && (
-          <p class="booking-preview-note">
-            After payment, we'll arrange your excursion and send your confirmation as soon as it is confirmed.
-            If we're unable to confirm your excursion, you'll receive a full refund.
-          </p>
+        {commercial?.publicBookingStatus === 'BOOKING_ENABLED' && gold && (
+          <BookWithConfidence cancellation={gold.cancellation} />
         )}
 
         <div class="btn-group">

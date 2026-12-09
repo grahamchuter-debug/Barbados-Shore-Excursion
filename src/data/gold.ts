@@ -111,11 +111,14 @@ export const GOLD: Record<string, GoldExcursion> = {
       "Every guest's first and last name is required before payment.",
     ],
     cancellation: CANCEL14,
-    prices: ["Adults (13+) — $104", "Children (3–12) — $76", "Infants (0–2) — Free"],
-    hero: "/images/hawksbill-turtle.jpg",
-    heroAlt: "A hawksbill turtle underwater. This photograph was taken off Saba and shows the animal, not a Carlisle Bay sighting.",
+    prices: ["Adults (13+) — $139", "Children (3–12) — $76", "Infants (0–2) — not booked online"],
+    hero: "/images/carlisle-bay-overview.jpg",
+    heroAlt: "Carlisle Bay, Barbados, the beach and water for this excursion.",
     supporting: [
-      { src: "/images/carlisle-bay-overview.jpg", alt: "Carlisle Bay, Barbados, with turquoise water and the beach beyond the palms." },
+      {
+        src: "/images/hawksbill-turtle.jpg",
+        alt: "Illustrative photograph of a hawksbill turtle, taken off the coast of Saba. This is not a photograph of Carlisle Bay.",
+      },
       { src: "/images/carlisle-bay-beach.jpg", alt: "Palm trees and beach loungers on the sand at Carlisle Bay." },
     ],
     acknowledgement:
@@ -194,7 +197,7 @@ export const GOLD: Record<string, GoldExcursion> = {
       "Every guest's first and last name is required before payment.",
     ],
     cancellation: CANCEL14,
-    prices: ["Adults (13+) — $120", "Children (3–12) — $77", "Infants (0–2) — Free"],
+    prices: ["Adults (13+) — $120", "Children (3–12) — $77", "Infants (0–2) — not booked online"],
     hero: "/images/bathsheba.jpg",
     heroAlt: "The Atlantic coast at Bathsheba, Barbados, with palms and rock formations.",
     supporting: [
@@ -363,7 +366,7 @@ export const GOLD: Record<string, GoldExcursion> = {
       "Every guest's first and last name is required before payment.",
     ],
     cancellation: CANCEL14,
-    prices: ["Adults (13+) — $121", "Children (3–12) — $98", "Infants (0–2) — Free"],
+    prices: ["Adults (13+) — $121", "Children (3–12) — $98", "Infants (0–2) — not booked online"],
     hero: "/images/bathsheba.jpg",
     heroAlt: "Atlantic rock formations and palms at Bathsheba, Barbados.",
     supporting: [
@@ -443,7 +446,7 @@ export const GOLD: Record<string, GoldExcursion> = {
       "A licensed photograph of the tram itself was not available. The pictures show the cave formations and an underground pool.",
     ],
     cancellation: CANCEL7,
-    prices: ["Adults (12+) — $142", "Children (3–11) — $122", "Infants (0–2) — Free"],
+    prices: ["Adults (12+) — $142", "Children (3–11) — $122", "Infants (0–2) — not booked online"],
     hero: "/images/harrisons-cave-pool.jpg",
     heroAlt: "An illuminated underground pool inside Harrison's Cave, Barbados.",
     supporting: [

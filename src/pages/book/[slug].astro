@@ -9,6 +9,7 @@ import {
 } from '../../../shared/destinations/barbados-products';
 import { REQUEST_COPY } from '../../../shared/world-booking/copy';
 import { goldFor } from '../../../src/data/gold';
+import BookWithConfidence from '../../components/BookWithConfidence.astro';
 import { calculateBookingQuote, usesAgeBandGuestUi } from '../../../shared/world-booking';
 
 export function getStaticPaths() {
@@ -40,6 +41,7 @@ const gold = goldFor(slug!);
 const adultBand = product.ageBands.find((band) => band.id === 'adult');
 const childBand = product.ageBands.find((band) => band.id === 'child');
 const infantBand = product.ageBands.find((band) => band.id === 'infant');
+const infantsSold = product.pricing.infantPricingStatus === 'priced';
 const ageBandUi = usesAgeBandGuestUi(product);
 const exampleQuote = isHarrison
   ? calculateBookingQuote(product, { adults: 2, children: 1, infants: 0 })
@@ -81,23 +83,13 @@ const maxGuests = product.capacity.maxGuestsPerBooking;
       <div class="booking-panel">
         <h2>{tour.shortTitle}</h2>
 
-        {isHarrison && (
+        {gold && (
           <ul class="price-list">
-            <li>Adults (12+) — $142</li>
-            <li>Children (3–11) — $122</li>
-            <li>Infants (0–2) — Free</li>
+            {gold.prices.map((line) => <li>{line}</li>)}
           </ul>
         )}
 
-        {paymentLive && (
-          <div class="booking-status-banner" role="status">
-            <strong>Secure Stripe Checkout</strong>
-            <p>
-              After payment, we'll arrange your excursion and send your confirmation as soon as it is confirmed.
-              If we're unable to confirm your excursion, you'll receive a full refund.
-            </p>
-          </div>
-        )}
+        {paymentLive && gold && <BookWithConfidence cancellation={gold.cancellation} />}
 
         {isLocked && (
           <div class="booking-status-banner" role="status">
@@ -150,19 +142,16 @@ const maxGuests = product.capacity.maxGuestsPerBooking;
               <legend>Date / cruise</legend>
               {paymentLive ? (
                 <>
-                  <label for="cruise_date">
-                    Excursion date
-                    <select name="cruise_date" id="cruise_date" required>
-                      <option value="">Choose a date</option>
-                    </select>
-                  </label>
+                  <div id="cruise-calendar" class="cruise-calendar"></div>
+                  <input type="hidden" name="cruise_date" id="cruise_date" required />
+                  <p id="cruise-selected" class="cruise-selected">Select a green date</p>
                   <label for="ship_name">
-                    Cruise ship
+                    Your cruise ship
                     <select name="ship_name" id="ship_name" required>
-                      <option value="">Choose a ship</option>
+                      <option value="">Select your ship</option>
                     </select>
                   </label>
-                  <p class="field-hint">Only ships checked against the supplier for this excursion are listed.</p>
+                  <p class="field-hint">Only ships checked for this excursion on the selected date are listed.</p>
                 </>
               ) : (
                 <>
@@ -191,10 +180,14 @@ const maxGuests = product.capacity.maxGuestsPerBooking;
                     {childBand?.label ?? 'Children'} <span class="price-inline">— ${product.pricing.childAmount}</span>
                     <input type="number" name="children" id="children" min="0" max={maxGuests} value="0" required />
                   </label>
-                  <label>
-                    {infantBand?.label ?? 'Infants'} <span class="price-inline">— Free</span>
-                    <input type="number" name="infants" id="infants" min="0" max={maxGuests} value="0" required />
-                  </label>
+                  {infantsSold ? (
+                    <label>
+                      {infantBand?.label ?? 'Infants'} <span class="price-inline">— Free</span>
+                      <input type="number" name="infants" id="infants" min="0" max={maxGuests} value="0" required />
+                    </label>
+                  ) : (
+                    <p class="field-hint">Infants aged 0–2 are not booked online until the infant rate is confirmed.</p>
+                  )}
                   <p class="field-hint">At least 1 adult required. Maximum {maxGuests} guests total.</p>
                 </>
               ) : (
@@ -229,7 +222,7 @@ const maxGuests = product.capacity.maxGuestsPerBooking;
                 <div><dt>Cruise ship</dt><dd id="rev-ship">—</dd></div>
                 <div><dt>{adultBand?.label ?? 'Adults'}</dt><dd id="rev-adults">—</dd></div>
                 <div><dt>{childBand?.label ?? 'Children'}</dt><dd id="rev-children">—</dd></div>
-                <div><dt>{infantBand?.label ?? 'Infants'}</dt><dd id="rev-infants">—</dd></div>
+                {infantsSold && <div><dt>{infantBand?.label ?? 'Infants'}</dt><dd id="rev-infants">—</dd></div>}
                 <div class="review-total"><dt>Total</dt><dd id="rev-total">USD $0</dd></div>
               </dl>
               <p class="field-hint">Displayed total mirrors server pricing rules for review. The charge amount is always calculated server-side — never from a client-submitted price.</p>
@@ -283,7 +276,7 @@ const maxGuests = product.capacity.maxGuestsPerBooking;
             </div>
             <p class="field-hint">
               {paymentLive
-                ? 'You will complete payment securely on Stripe Hosted Checkout. Payment receives your request — confirmation is emailed separately.'
+                ? 'Payment receives your request. Confirmation is emailed separately.'
                 : 'Live payments remain locked on this product.'}
               {exampleQuote && ` Example: 2 adults + 1 child = USD $${exampleQuote.amountMajor}.`}
             </p>
@@ -299,6 +292,7 @@ const maxGuests = product.capacity.maxGuestsPerBooking;
 
 <script>
   import { openNativeDatePicker } from '../../../shared/world-booking/date-picker';
+  import { mountBookingCalendar } from '../../lib/booking-calendar';
 
   const form = document.getElementById('barbados-booking-form');
   if (form) {
@@ -313,37 +307,31 @@ const maxGuests = product.capacity.maxGuestsPerBooking;
     const submitBtn = document.getElementById('booking-submit');
 
     // Full-field date control: open native picker from any click/tap on the field.
-    const departuresByDate = new Map();
     const cruiseDateInput = document.getElementById('cruise_date');
     const shipSelect = document.getElementById('ship_name');
-    if (cruiseDateInput instanceof HTMLSelectElement && shipSelect instanceof HTMLSelectElement) {
+    const calendarRoot = document.getElementById('cruise-calendar');
+    const selectedDate = document.getElementById('cruise-selected');
+    if (
+      live &&
+      calendarRoot &&
+      selectedDate &&
+      cruiseDateInput instanceof HTMLInputElement &&
+      shipSelect instanceof HTMLSelectElement
+    ) {
       fetch('/data/barbados-departures.json')
         .then((res) => res.json())
         .then((data) => {
           const rows = (data && data[productId]) || [];
-          rows.forEach((row) => {
-            const list = departuresByDate.get(row.date) || [];
-            if (!list.includes(row.ship)) list.push(row.ship);
-            departuresByDate.set(row.date, list);
-          });
-          [...departuresByDate.keys()].sort().forEach((date) => {
-            const option = document.createElement('option');
-            option.value = date;
-            option.textContent = date;
-            cruiseDateInput.append(option);
+          mountBookingCalendar({
+            root: calendarRoot,
+            dateInput: cruiseDateInput,
+            shipSelect,
+            selected: selectedDate,
+            rows,
           });
         })
         .catch(() => {});
-      cruiseDateInput.addEventListener('change', () => {
-        shipSelect.innerHTML = '<option value="">Choose a ship</option>';
-        (departuresByDate.get(cruiseDateInput.value) || []).forEach((ship) => {
-          const option = document.createElement('option');
-          option.value = ship;
-          option.textContent = ship;
-          shipSelect.append(option);
-        });
-      });
-    } else if (cruiseDateInput instanceof HTMLInputElement) {
+    } else if (cruiseDateInput instanceof HTMLInputElement && cruiseDateInput.type === 'date') {
       const dateField = cruiseDateInput.closest('label') ?? cruiseDateInput;
       dateField.addEventListener('pointerdown', (event) => {
         if (event.button !== 0) return;
@@ -367,7 +355,8 @@ const maxGuests = product.capacity.maxGuestsPerBooking;
         const n = document.getElementById(id);
         if (n) n.textContent = text;
       };
-      set('rev-date', dateEl && dateEl.value ? dateEl.value : '—');
+      const display = dateEl && dateEl.dataset.display ? dateEl.dataset.display : '';
+      set('rev-date', display || (dateEl && dateEl.value ? dateEl.value : '—'));
       set('rev-ship', shipEl && shipEl.value.trim() ? shipEl.value.trim() : '—');
       set('rev-adults', `${adults} × $${adultRate}`);
       set('rev-children', `${children} × $${childRate}`);
@@ -504,7 +493,7 @@ const maxGuests = product.capacity.maxGuestsPerBooking;
 
       if (submitBtn) {
         submitBtn.disabled = true;
-        submitBtn.textContent = 'Connecting to Stripe…';
+        submitBtn.textContent = 'Opening secure checkout…';
       }
 
       try {

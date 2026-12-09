@@ -1,0 +1,16 @@
+---
+interface Props {
+  cancellation: string;
+}
+const { cancellation } = Astro.props;
+---
+<section class="book-confidence" aria-labelledby="book-confidence-title">
+  <h2 id="book-confidence-title">Book with confidence</h2>
+  <ul>
+    <li><strong>Safe and secure booking:</strong> Your payment is protected by our secure online checkout.</li>
+    <li><strong>Designed for cruise passengers:</strong> Find excursions suited to your ship and port timings.</li>
+    <li><strong>Flexible cancellation:</strong> {cancellation}</li>
+    <li><strong>Here to help:</strong> Friendly customer support before and during your holiday.</li>
+  </ul>
+  <p>Reservations are subject to confirmation. A full refund will be provided if we cannot confirm your excursion.</p>
+</section>

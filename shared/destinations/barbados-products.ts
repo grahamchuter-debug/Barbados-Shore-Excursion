@@ -47,7 +47,7 @@ const HARRISON_CAPACITY: ProductCapacity = {
 const HARRISON_AGE_BANDS: readonly AgeBand[] = [
   { id: "adult", label: "Adults (12+)", minAge: 12, maxAge: null, pricingStatus: "priced" },
   { id: "child", label: "Children (3–11)", minAge: 3, maxAge: 11, pricingStatus: "priced" },
-  { id: "infant", label: "Infants (0–2)", minAge: 0, maxAge: 2, pricingStatus: "priced" },
+  { id: "infant", label: "Infants (0–2)", minAge: 0, maxAge: 2, pricingStatus: "not_sold" },
 ];
 
 const LEGACY_AGE_BANDS: readonly AgeBand[] = [
@@ -86,8 +86,8 @@ function harrisonAdultChildUsd(): ProductPricing {
     adultAmount: 142,
     childAmount: 122,
     childPricingStatus: "priced",
-    infantAmount: 0,
-    infantPricingStatus: "priced",
+    infantAmount: null,
+    infantPricingStatus: "not_sold",
     pricingNeedsConfirmation: false,
   };
 }
@@ -294,12 +294,13 @@ const HARRISON_PRODUCT: BookableProductConfig = {
   ],
 };
 
-const LIVE_RETAIL: Record<string, { name: string; duration: string; adult: number; child: number; adultLabel: string; childLabel: string }> = {
+const LIVE_RETAIL: Record<string, { name: string; duration: string; adult: number; child: number; infantsFree: boolean; adultLabel: string; childLabel: string }> = {
   "swim-with-turtles-tour": {
     name: "Barbados Beach Day & Turtle Swim",
     duration: "6 hours",
-    adult: 104,
+    adult: 139,
     child: 76,
+    infantsFree: false,
     adultLabel: "Adults (13+)",
     childLabel: "Children (3–12)",
   },
@@ -308,6 +309,7 @@ const LIVE_RETAIL: Record<string, { name: string; duration: string; adult: numbe
     duration: "4 hours",
     adult: 120,
     child: 77,
+    infantsFree: false,
     adultLabel: "Adults (13+)",
     childLabel: "Children (3–12)",
   },
@@ -316,6 +318,7 @@ const LIVE_RETAIL: Record<string, { name: string; duration: string; adult: numbe
     duration: "6 hours",
     adult: 76,
     child: 54,
+    infantsFree: true,
     adultLabel: "Adults (13+)",
     childLabel: "Children (3–12)",
   },
@@ -324,6 +327,7 @@ const LIVE_RETAIL: Record<string, { name: string; duration: string; adult: numbe
     duration: "6 hours 30 minutes",
     adult: 121,
     child: 98,
+    infantsFree: false,
     adultLabel: "Adults (13+)",
     childLabel: "Children (3–12)",
   },
@@ -339,8 +343,8 @@ function toLegacyProduct(draft: ProductDraft): BookableProductConfig {
         adultAmount: live.adult,
         childAmount: live.child,
         childPricingStatus: "priced" as const,
-        infantAmount: 0,
-        infantPricingStatus: "priced" as const,
+        infantAmount: live.infantsFree ? 0 : null,
+        infantPricingStatus: live.infantsFree ? ("priced" as const) : ("not_sold" as const),
         pricingNeedsConfirmation: false,
       }
     : draft.provisionalMajor == null
@@ -364,7 +368,7 @@ function toLegacyProduct(draft: ProductDraft): BookableProductConfig {
       ? [
           { id: "adult", label: live.adultLabel, minAge: 13, maxAge: null, pricingStatus: "priced" },
           { id: "child", label: live.childLabel, minAge: 3, maxAge: 12, pricingStatus: "priced" },
-          { id: "infant", label: "Infants (0–2)", minAge: 0, maxAge: 2, pricingStatus: "priced" },
+          { id: "infant", label: "Infants (0–2)", minAge: 0, maxAge: 2, pricingStatus: live.infantsFree ? "priced" : "not_sold" },
         ]
       : LEGACY_AGE_BANDS,
     capacity: live
