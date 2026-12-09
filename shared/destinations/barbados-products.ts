@@ -294,25 +294,82 @@ const HARRISON_PRODUCT: BookableProductConfig = {
   ],
 };
 
+const LIVE_RETAIL: Record<string, { name: string; duration: string; adult: number; child: number; adultLabel: string; childLabel: string }> = {
+  "swim-with-turtles-tour": {
+    name: "Barbados Beach Day & Turtle Swim",
+    duration: "6 hours",
+    adult: 104,
+    child: 76,
+    adultLabel: "Adults (13+)",
+    childLabel: "Children (3–12)",
+  },
+  "highlights-of-barbados": {
+    name: "Small Group Highlights of Barbados",
+    duration: "4 hours",
+    adult: 120,
+    child: 77,
+    adultLabel: "Adults (13+)",
+    childLabel: "Children (3–12)",
+  },
+  "barbados-beach-day": {
+    name: "Carlisle Bay Beach Day",
+    duration: "6 hours",
+    adult: 76,
+    child: 54,
+    adultLabel: "Adults (13+)",
+    childLabel: "Children (3–12)",
+  },
+  "bajan-paradise": {
+    name: "Bajan Paradise: Small Group Island & Beach Experience",
+    duration: "6 hours 30 minutes",
+    adult: 121,
+    child: 98,
+    adultLabel: "Adults (13+)",
+    childLabel: "Children (3–12)",
+  },
+};
+
 function toLegacyProduct(draft: ProductDraft): BookableProductConfig {
-  const pricing =
-    draft.provisionalMajor == null ? provisionalFlatUsd(0) : provisionalFlatUsd(draft.provisionalMajor);
+  const live = LIVE_RETAIL[draft.id];
+  const pricing = live
+    ? {
+        model: "adult_child" as const,
+        currency: "USD" as const,
+        pricePerGuest: null,
+        adultAmount: live.adult,
+        childAmount: live.child,
+        childPricingStatus: "priced" as const,
+        infantAmount: 0,
+        infantPricingStatus: "priced" as const,
+        pricingNeedsConfirmation: false,
+      }
+    : draft.provisionalMajor == null
+      ? provisionalFlatUsd(0)
+      : provisionalFlatUsd(draft.provisionalMajor);
 
   return {
     id: draft.id,
     destinationId: barbadosBookingCore.id,
     slug: draft.slug,
-    name: draft.name,
-    durationLabel: draft.durationLabel,
+    name: live?.name ?? draft.name,
+    durationLabel: live?.duration ?? draft.durationLabel,
     bookingMode: draft.availability === "enquiryOnly" ? "enquire" : "request",
-    availability: draft.availability,
+    availability: live ? "live" : draft.availability,
     bookingPath: `/book/${draft.slug}`,
     receivedPath: `/book/${draft.slug}/received`,
     confirmedPath: `/book/${draft.slug}/received`,
     productPath: draft.productPath,
     pricing,
-    ageBands: LEGACY_AGE_BANDS,
-    capacity: draft.capacity,
+    ageBands: live
+      ? [
+          { id: "adult", label: live.adultLabel, minAge: 13, maxAge: null, pricingStatus: "priced" },
+          { id: "child", label: live.childLabel, minAge: 3, maxAge: 12, pricingStatus: "priced" },
+          { id: "infant", label: "Infants (0–2)", minAge: 0, maxAge: 2, pricingStatus: "priced" },
+        ]
+      : LEGACY_AGE_BANDS,
+    capacity: live
+      ? { ...draft.capacity, maxGuestsPerBooking: 8, maxGuestsPerBookingSource: "approved" }
+      : draft.capacity,
     requiredCustomerFields: ["name", "email", "phone"],
     supplier: OPERATIONS,
     paymentSettlement: REQUEST_SETTLEMENT,

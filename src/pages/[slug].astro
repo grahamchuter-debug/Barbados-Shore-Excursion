@@ -29,6 +29,10 @@ interface Props {
 
 const { pageType, tour, guide } = Astro.props;
 
+if (tour?.slug === 'carlisle-bay-beach-and-snorkel') {
+  return Astro.redirect('/swim-with-turtles-tour/', 301);
+}
+
 const title = pageType === 'tour' && tour ? tour.title : guide!.title;
 const description = pageType === 'tour' && tour ? tour.metaDescription : guide!.metaDescription;
 const image = pageType === 'tour' && tour ? tour.image : guide!.image;

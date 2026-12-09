@@ -107,7 +107,7 @@ export const guides: Guide[] = [
     imageAlt:
       'Carlisle Bay Barbados — best shore excursions for cruise passengers visiting Bridgetown port.',
     intro:
-      'Use this shortlist to match Bridgetown port time, energy and interests to real tours on this site — not a clone of the homepage catalogue. Every pick below links to a product or guide you can open next.',
+      'Swim alongside sea turtles in the warm Caribbean Sea, discover spectacular underground caverns or explore the island\'s beautiful coastline and colourful history. Whether you dream of relaxing on soft white sand, discovering the real Barbados with a local guide or sharing an unforgettable adventure with your family, we have an excursion to make your day ashore special.',
     sections: [
       {
         heading: 'First-time visitors',

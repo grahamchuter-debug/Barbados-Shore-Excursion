@@ -8,6 +8,7 @@ import {
   HARRISON_CANCELLATION_COPY,
 } from '../../../shared/destinations/barbados-products';
 import { REQUEST_COPY } from '../../../shared/world-booking/copy';
+import { goldFor } from '../../../src/data/gold';
 import { calculateBookingQuote, usesAgeBandGuestUi } from '../../../shared/world-booking';
 
 export function getStaticPaths() {
@@ -35,6 +36,10 @@ if (!tour || !commercial || !product) {
 }
 
 const isHarrison = slug === 'harrisons-cave-tour';
+const gold = goldFor(slug!);
+const adultBand = product.ageBands.find((band) => band.id === 'adult');
+const childBand = product.ageBands.find((band) => band.id === 'child');
+const infantBand = product.ageBands.find((band) => band.id === 'infant');
 const ageBandUi = usesAgeBandGuestUi(product);
 const exampleQuote = isHarrison
   ? calculateBookingQuote(product, { adults: 2, children: 1, infants: 0 })
@@ -143,15 +148,35 @@ const maxGuests = product.capacity.maxGuestsPerBooking;
           >
             <fieldset>
               <legend>Date / cruise</legend>
-              <label for="cruise_date">
-                Excursion date
-                <input type="date" name="cruise_date" id="cruise_date" required min="2026-09-01" max="2028-12-31" />
-              </label>
-              <label>
-                Cruise ship
-                <input type="text" name="ship_name" id="ship_name" required maxlength="80" autocomplete="organization" placeholder="e.g. Celebrity Beyond" />
-              </label>
-              <p class="field-hint">Enter your ship and date. We do not validate against a live ship-call schedule or inventory.</p>
+              {paymentLive ? (
+                <>
+                  <label for="cruise_date">
+                    Excursion date
+                    <select name="cruise_date" id="cruise_date" required>
+                      <option value="">Choose a date</option>
+                    </select>
+                  </label>
+                  <label for="ship_name">
+                    Cruise ship
+                    <select name="ship_name" id="ship_name" required>
+                      <option value="">Choose a ship</option>
+                    </select>
+                  </label>
+                  <p class="field-hint">Only ships checked against the supplier for this excursion are listed.</p>
+                </>
+              ) : (
+                <>
+                  <label for="cruise_date">
+                    Excursion date
+                    <input type="date" name="cruise_date" id="cruise_date" required min="2026-09-01" max="2028-12-31" />
+                  </label>
+                  <label>
+                    Cruise ship
+                    <input type="text" name="ship_name" id="ship_name" required maxlength="80" autocomplete="organization" placeholder="e.g. Celebrity Beyond" />
+                  </label>
+                  <p class="field-hint">Enter your ship and date. We do not validate against a live ship-call schedule or inventory.</p>
+                </>
+              )}
             </fieldset>
 
             <fieldset>
@@ -159,15 +184,15 @@ const maxGuests = product.capacity.maxGuestsPerBooking;
               {ageBandUi ? (
                 <>
                   <label>
-                    Adults (12+) <span class="price-inline">— $142</span>
+                    {adultBand?.label ?? 'Adults'} <span class="price-inline">— ${product.pricing.adultAmount}</span>
                     <input type="number" name="adults" id="adults" min="1" max={maxGuests} value="2" required />
                   </label>
                   <label>
-                    Children (3–11) <span class="price-inline">— $122</span>
+                    {childBand?.label ?? 'Children'} <span class="price-inline">— ${product.pricing.childAmount}</span>
                     <input type="number" name="children" id="children" min="0" max={maxGuests} value="0" required />
                   </label>
                   <label>
-                    Infants (0–2) <span class="price-inline">— Free</span>
+                    {infantBand?.label ?? 'Infants'} <span class="price-inline">— Free</span>
                     <input type="number" name="infants" id="infants" min="0" max={maxGuests} value="0" required />
                   </label>
                   <p class="field-hint">At least 1 adult required. Maximum {maxGuests} guests total.</p>
@@ -202,9 +227,9 @@ const maxGuests = product.capacity.maxGuestsPerBooking;
                 <div><dt>Tour</dt><dd>{tour.shortTitle}</dd></div>
                 <div><dt>Date</dt><dd id="rev-date">—</dd></div>
                 <div><dt>Cruise ship</dt><dd id="rev-ship">—</dd></div>
-                <div><dt>Adults (12+)</dt><dd id="rev-adults">—</dd></div>
-                <div><dt>Children (3–11)</dt><dd id="rev-children">—</dd></div>
-                <div><dt>Infants (0–2)</dt><dd id="rev-infants">—</dd></div>
+                <div><dt>{adultBand?.label ?? 'Adults'}</dt><dd id="rev-adults">—</dd></div>
+                <div><dt>{childBand?.label ?? 'Children'}</dt><dd id="rev-children">—</dd></div>
+                <div><dt>{infantBand?.label ?? 'Infants'}</dt><dd id="rev-infants">—</dd></div>
                 <div class="review-total"><dt>Total</dt><dd id="rev-total">USD $0</dd></div>
               </dl>
               <p class="field-hint">Displayed total mirrors server pricing rules for review. The charge amount is always calculated server-side — never from a client-submitted price.</p>
@@ -214,8 +239,30 @@ const maxGuests = product.capacity.maxGuestsPerBooking;
               <h3>{REQUEST_COPY.subjectToConfirmationTitle}</h3>
               <p>{HARRISON_CANCELLATION_COPY.paymentNotConfirmation}</p>
               <p>{HARRISON_CANCELLATION_COPY.unableToConfirm}</p>
-              <p>{HARRISON_CANCELLATION_COPY.customerCancellation}</p>
+              <p>{gold ? gold.cancellation : HARRISON_CANCELLATION_COPY.customerCancellation}</p>
             </div>
+
+            {paymentLive && gold && (
+              <>
+                <fieldset>
+                  <legend>Every guest</legend>
+                  <div id="passenger-names"></div>
+                  <p class="field-hint">The supplier needs the first and last name of every guest before the reservation can be placed.</p>
+                  <label for="child_seat">
+                    Child safety seat
+                    <select name="child_seat" id="child_seat" required>
+                      <option value="not-needed">No child seat needed</option>
+                      <option value="need-one">Please provide a child seat for an infant up to 3</option>
+                      <option value="bringing-own">We will bring our own seat</option>
+                    </select>
+                  </label>
+                </fieldset>
+                <label class="consent">
+                  <input type="checkbox" name="participation" id="participation_ack" required />
+                  {gold.acknowledgement}
+                </label>
+              </>
+            )}
 
             <label class="consent">
               <input type="checkbox" name="ack" id="booking_ack" required disabled={!paymentLive && (isLocked || isPreview)} />
@@ -266,8 +313,37 @@ const maxGuests = product.capacity.maxGuestsPerBooking;
     const submitBtn = document.getElementById('booking-submit');
 
     // Full-field date control: open native picker from any click/tap on the field.
+    const departuresByDate = new Map();
     const cruiseDateInput = document.getElementById('cruise_date');
-    if (cruiseDateInput instanceof HTMLInputElement) {
+    const shipSelect = document.getElementById('ship_name');
+    if (cruiseDateInput instanceof HTMLSelectElement && shipSelect instanceof HTMLSelectElement) {
+      fetch('/data/barbados-departures.json')
+        .then((res) => res.json())
+        .then((data) => {
+          const rows = (data && data[productId]) || [];
+          rows.forEach((row) => {
+            const list = departuresByDate.get(row.date) || [];
+            if (!list.includes(row.ship)) list.push(row.ship);
+            departuresByDate.set(row.date, list);
+          });
+          [...departuresByDate.keys()].sort().forEach((date) => {
+            const option = document.createElement('option');
+            option.value = date;
+            option.textContent = date;
+            cruiseDateInput.append(option);
+          });
+        })
+        .catch(() => {});
+      cruiseDateInput.addEventListener('change', () => {
+        shipSelect.innerHTML = '<option value="">Choose a ship</option>';
+        (departuresByDate.get(cruiseDateInput.value) || []).forEach((ship) => {
+          const option = document.createElement('option');
+          option.value = ship;
+          option.textContent = ship;
+          shipSelect.append(option);
+        });
+      });
+    } else if (cruiseDateInput instanceof HTMLInputElement) {
       const dateField = cruiseDateInput.closest('label') ?? cruiseDateInput;
       dateField.addEventListener('pointerdown', (event) => {
         if (event.button !== 0) return;
@@ -300,6 +376,25 @@ const maxGuests = product.capacity.maxGuestsPerBooking;
       set('rev-total', `USD $${total}`);
       if (totalGuests > max) {
         set('rev-total', `Too many guests (max ${max})`);
+      }
+      const names = document.getElementById('passenger-names');
+      if (names) {
+        const existing = [...names.querySelectorAll('input')].map((input) => input.value);
+        names.innerHTML = '';
+        for (let i = 0; i < totalGuests; i += 1) {
+          const label = document.createElement('label');
+          label.textContent = `Guest ${i + 1} full name`;
+          const input = document.createElement('input');
+          input.type = 'text';
+          input.required = true;
+          input.minLength = 2;
+          input.maxLength = 80;
+          input.dataset.passenger = '1';
+          input.autocomplete = 'name';
+          input.value = existing[i] || '';
+          label.append(input);
+          names.append(label);
+        }
       }
       return { adults, children, infants, totalGuests, totalCents: total * 100 };
     }
@@ -359,20 +454,49 @@ const maxGuests = product.capacity.maxGuestsPerBooking;
         showError('Please acknowledge that payment receives a request, not confirmation.');
         return;
       }
+      const participation = document.getElementById('participation_ack');
+      if (participation && !participation.checked) {
+        showError('Please confirm the participation acknowledgement.');
+        return;
+      }
+      const passengerInputs = [...document.querySelectorAll('[data-passenger]')];
+      const passengers = passengerInputs.map((input) => ({ fullName: input.value.trim() }));
+      if (passengerInputs.length && passengers.some((person) => person.fullName.length < 2)) {
+        showError('Please give the first and last name of every guest.');
+        return;
+      }
+      if (passengerInputs.length && passengers.length !== totalGuests) {
+        showError('Please give the name of every guest.');
+        return;
+      }
+      const seatEl = document.getElementById('child_seat');
+      const seat = seatEl && 'value' in seatEl ? seatEl.value : '';
+      const seatText = seat === 'need-one'
+        ? 'Child seat requested for an infant up to 3.'
+        : seat === 'bringing-own'
+          ? 'Guests will bring their own child seat.'
+          : 'No child seat needed.';
 
       const totalCents = adults * adultRate * 100 + children * childRate * 100 + infants * infantRate * 100;
+      const shipSlug = shipName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'ship';
       const payload = {
         productId,
         bookingSessionId: sessionId(),
         guests: { adults, children, infants },
-        customer: { name, email, phone },
+        passengers,
+        customer: {
+          name,
+          email,
+          phone,
+          operationalNotes: `${seatText} Participation acknowledgement accepted.`,
+        },
         cruise: {
           date: cruiseDate,
           shipName,
-          shipSlug: 'not-listed',
+          shipSlug,
           cruiseLine: '',
-          isCustomShip: true,
-          scheduleMatched: false,
+          isCustomShip: false,
+          scheduleMatched: true,
         },
         confirmationAcknowledged: true,
         clientDisplayedTotalCents: totalCents,

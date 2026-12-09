@@ -8,22 +8,28 @@ import Badge from './Badge.astro';
 import CTABand from './CTABand.astro';
 import TourCard from './TourCard.astro';
 import { SITE } from '../data/site';
+import { goldFor } from '../data/gold';
 
 interface Props {
   tour: Tour;
 }
 
 const { tour } = Astro.props;
+const gold = goldFor(tour.slug);
 const cta = publicTourCta(tour.slug);
 const commercial = getCommercialProduct(tour.slug);
 const isHarrison = tour.slug === 'harrisons-cave-tour';
-const priceLabel = isHarrison
-  ? 'Adults (12+) $142'
-  : (tour.salePrice ?? tour.price);
+const priceLabel = gold
+  ? gold.prices[0].replace(' — ', ' ')
+  : isHarrison
+    ? 'Adults (12+) $142'
+    : (tour.salePrice ?? tour.price);
 const offerUrl = `${SITE.url}/${tour.slug}`;
-const schemaPrice = isHarrison
-  ? '142'
-  : (tour.salePrice?.replace('$', '') ?? tour.price.replace('From ', '').replace('$', '').replace(',', ''));
+const schemaPrice = gold
+  ? (gold.prices[0].match(/\$(\d+)/)?.[1] ?? '0')
+  : isHarrison
+    ? '142'
+    : (tour.salePrice?.replace('$', '') ?? tour.price.replace('From ', '').replace('$', '').replace(',', ''));
 
 const tourSchema = {
   '@context': 'https://schema.org',
@@ -79,9 +85,9 @@ const heroCtaLabel =
 
 <Hero
   title={tour.shortTitle}
-  subtitle={`Barbados shore excursion from Bridgetown cruise port · ${tour.duration} · ${tour.activityLevel} activity`}
-  image={tour.image}
-  imageAlt={tour.imageAlt}
+  subtitle={gold ? `${gold.positioning} · ${tour.duration} · from Bridgetown cruise pier` : `Barbados shore excursion from Bridgetown cruise port · ${tour.duration} · ${tour.activityLevel} activity`}
+  image={gold ? gold.hero : tour.image}
+  imageAlt={gold ? gold.heroAlt : tour.imageAlt}
   compact={true}
   primaryCta={{ label: heroCtaLabel, href: cta.href }}
   secondaryCta={
@@ -107,27 +113,71 @@ const heroCtaLabel =
 
     <div class="two-col" style="margin-top: 1.5rem;">
       <div class="prose">
-        <p class="lead">{tour.description.split('\n\n')[0]}</p>
-        {tour.description.split('\n\n').slice(1).map((para) => <p>{para}</p>)}
-
-        <div class="highlights-box">
-          <h3>Tour Highlights</h3>
-          <ul>
-            {tour.highlights.map((h) => <li>{h}</li>)}
-          </ul>
-        </div>
-
-        <div class="tips-list">
-          <h3>Cruise Passenger Tips</h3>
-          <ul>
-            {tour.cruisePassengerTips.map((t) => <li>{t}</li>)}
-          </ul>
-        </div>
+        {gold ? (
+          <>
+            {gold.introduction.map((para) => <p class="lead">{para}</p>)}
+            <div class="highlights-box">
+              <h2>Why you'll love this excursion</h2>
+              <ul>
+                {gold.love.map((item) => <li>{item}</li>)}
+              </ul>
+            </div>
+            <h2>Your excursion itinerary</h2>
+            {gold.itinerary.map((stop) => (
+              <section>
+                <h3>{stop.heading}</h3>
+                {stop.paragraphs.map((para) => <p>{para}</p>)}
+              </section>
+            ))}
+            <div class="gold-gallery">
+              {gold.supporting.map((picture) => (
+                <figure>
+                  <img src={picture.src} alt={picture.alt} width="960" height="640" loading="lazy" decoding="async" />
+                </figure>
+              ))}
+            </div>
+            <h2>Frequently asked questions</h2>
+            {gold.faqs.map((item) => (
+              <section>
+                <h3>{item.question}</h3>
+                <p>{item.answer}</p>
+              </section>
+            ))}
+            <h2>Before you book</h2>
+            {gold.practical.map((para) => <p>{para}</p>)}
+            <p>{gold.cancellation}</p>
+            <p>Reference {gold.masterProductId}</p>
+          </>
+        ) : (
+          <>
+            <p class="lead">{tour.description.split('\n\n')[0]}</p>
+            {tour.description.split('\n\n').slice(1).map((para) => <p>{para}</p>)}
+            <div class="highlights-box">
+              <h3>Tour Highlights</h3>
+              <ul>
+                {tour.highlights.map((h) => <li>{h}</li>)}
+              </ul>
+            </div>
+            <div class="tips-list">
+              <h3>Cruise Passenger Tips</h3>
+              <ul>
+                {tour.cruisePassengerTips.map((t) => <li>{t}</li>)}
+              </ul>
+            </div>
+          </>
+        )}
 
         <p>
           <strong>Duration:</strong> {tour.duration} · <strong>Group size:</strong> {tour.groupSize}
         </p>
-        {isHarrison ? (
+        {gold ? (
+          <div class="price-bands">
+            <h2>Prices (USD)</h2>
+            <ul>
+              {gold.prices.map((line) => <li>{line}</li>)}
+            </ul>
+          </div>
+        ) : isHarrison ? (
           <div class="price-bands">
             <h3>Prices (USD)</h3>
             <ul>

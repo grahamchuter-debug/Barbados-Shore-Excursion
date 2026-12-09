@@ -10,7 +10,7 @@ export const SITE = {
   bookingHubPath: '/best-barbados-shore-excursions',
   contactPath: '/contact',
   /** Production booking Worker (CORS-restricted to apex/www). */
-  bookingsApiUrl: 'https://barbados-bookings-prod.dark-violet-8d91.workers.dev',
+  bookingsApiUrl: 'https://bookings.cadizshoreexcursions.com',
 } as const;
 
 /** Editorial distance notes — confirm on the day; traffic and meeting points vary. */

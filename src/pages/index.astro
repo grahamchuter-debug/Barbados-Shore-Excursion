@@ -7,9 +7,17 @@ import { tours } from '../data/tours';
 import { guides } from '../data/guides';
 import { SITE, PORT_INFO } from '../data/site';
 
-const featuredTours = tours.filter((t) =>
-  ['swim-with-turtles-tour', 'harrisons-cave-tour', 'barbados-beach-day', 'bajan-paradise'].includes(t.slug)
-);
+const bookableOrder = [
+  'swim-with-turtles-tour',
+  'highlights-of-barbados',
+  'barbados-beach-day',
+  'bajan-paradise',
+  'harrisons-cave-tour',
+];
+const bookableTours = bookableOrder
+  .map((slug) => tours.find((tour) => tour.slug === slug))
+  .filter((tour) => Boolean(tour));
+const otherTours = tours.filter((tour) => !bookableOrder.includes(tour.slug));
 
 const homepageSchema = {
   '@context': 'https://schema.org',
@@ -82,12 +90,12 @@ const faqSchema = {
   schema={[homepageSchema, faqSchema]}
 >
   <Hero
-    title="Barbados Shore Excursions for Cruise Passengers"
-    subtitle="Independent Bridgetown planning guides plus organised shore excursions — compare options, then request booking with Barbados Shore Excursion when checkout is available."
-    image="/images/hero-carlisle-bay.jpg"
-    imageAlt="Barbados beach near Bridgetown cruise port for shore excursion passengers."
-    primaryCta={{ label: 'Browse Top Excursions', href: '/best-barbados-shore-excursions' }}
-    secondaryCta={{ label: 'Harrison\'s Cave Guide', href: '/harrisons-cave-guide' }}
+    title="Discover your perfect day in Barbados"
+    subtitle="Swim alongside sea turtles in the warm Caribbean Sea, discover spectacular underground caverns or explore the island's beautiful coastline and colourful history."
+    image="/images/hawksbill-turtle.jpg"
+    imageAlt="A hawksbill turtle underwater. This photograph was taken off Saba and shows the animal, not a Carlisle Bay sighting."
+    primaryCta={{ label: 'Find excursions for your cruise', href: '#bookable-excursions' }}
+    secondaryCta={{ label: "Editor's Choice: Turtle Swim", href: '/swim-with-turtles-tour/' }}
   />
 
   <section class="section" style="padding-top: 1.5rem; padding-bottom: 0.5rem;">
@@ -103,15 +111,24 @@ const faqSchema = {
     </div>
   </section>
 
-  <section class="section">
+  <section class="section" id="bookable-excursions">
     <div class="container">
       <div class="section-header">
-        <span class="section-label">Organised excursions</span>
-        <h2>Popular Barbados Shore Excursions</h2>
-        <p>Cruise-friendly options from Bridgetown — compare here. Direct booking opens product by product after commercial details are verified.</p>
+        <span class="section-label">Editor's Choice</span>
+        <h2>Barbados Beach Day &amp; Turtle Swim</h2>
+        <p>
+          Whether you dream of relaxing on soft white sand, discovering the real Barbados with a local guide or sharing an unforgettable adventure with your family, we have an excursion to make your day ashore special.
+        </p>
+        <p>Discover our handpicked Barbados shore excursions departing from Bridgetown and find the perfect experience for your cruise.</p>
       </div>
       <div class="tour-grid">
-        {tours.map((tour) => <TourCard tour={tour} />)}
+        {bookableTours.map((tour) => <TourCard tour={tour} />)}
+      </div>
+      <div class="section-header" style="margin-top: 2.5rem;">
+        <h2>More Barbados excursions</h2>
+      </div>
+      <div class="tour-grid">
+        {otherTours.map((tour) => <TourCard tour={tour} />)}
       </div>
     </div>
   </section>
@@ -156,22 +173,9 @@ const faqSchema = {
           <div class="snapshot-box">
             <div class="icon">🐢</div>
             <h3>Sea Turtles</h3>
-            <p>Swim with turtles in Carlisle Bay Marine Park</p>
+            <p>The chance to see sea turtles. Sightings are not guaranteed.</p>
           </div>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-label">Editor's Picks</span>
-        <h2>Featured Excursions</h2>
-        <p>Our most-booked Barbados shore excursions for families, couples, and first-time visitors.</p>
-      </div>
-      <div class="tour-grid">
-        {featuredTours.map((tour) => <TourCard tour={tour} />)}
       </div>
     </div>
   </section>

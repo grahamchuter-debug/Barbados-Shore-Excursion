@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { PHOTO_CREDITS } from '../data/photography';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout
+  title={`Photography Credits — ${SITE.name}`}
+  description="Photographers and licences for the pictures on Barbados Shore Excursion."
+  canonical={`${SITE.url}/photo-credits/`}
+>
+  <section class="section">
+    <div class="container prose">
+      <h1>Photography Credits</h1>
+      <p>
+        Pictures on this site are used under the licences named below. A resized copy, longest side 1920 pixels,
+        is what the pages display. The licence is unchanged.
+      </p>
+      {PHOTO_CREDITS.map((photo) => (
+        <article>
+          <h2>{photo.title}</h2>
+          <p>{photo.description}</p>
+          <p>
+            {photo.photographer}.{' '}
+            <a href={photo.sourceUrl}>Source</a>.{' '}
+            <a href={photo.licenceUrl}>{photo.licence}</a>.
+            {photo.attributionRequired ? '' : ' Attribution is not required for this public-domain dedication. The source is recorded here.'}
+          </p>
+          <p>{photo.modifications}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
